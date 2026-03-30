@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
-    <title>استخرج من النص - لاعبي المفضل</title>
+    <title>استخرج من النص</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Simplified Arabic', Tahoma, sans-serif; }
         
         body {
             background-color: #f3f4f6; 
@@ -16,89 +16,10 @@
             justify-content: center;
             align-items: flex-start;
             padding: 1vh 1vw; 
-            font-family: 'Calibri', sans-serif; 
             overflow-y: auto; 
             overflow-x: hidden;
         }
 
-        /* شاشة البداية */
-        #welcome-screen {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(243, 244, 246, 0.95);
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-        }
-
-        .welcome-box {
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            font-family: sans-serif;
-        }
-
-        .welcome-box h2 {
-            margin-bottom: 20px;
-            color: #1f2937;
-            font-size: 24px;
-        }
-
-        .input-group {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 25px;
-            direction: ltr;
-        }
-
-        .input-group label {
-            font-size: 18px;
-            font-weight: bold;
-            color: #374151;
-            white-space: nowrap;
-        }
-
-        .input-group input {
-            padding: 10px;
-            font-size: 18px;
-            border: 2px solid #d1d5db;
-            border-radius: 8px;
-            outline: none;
-            text-align: center;
-            width: 100%;
-            font-family: 'Calibri', sans-serif;
-            font-weight: bold;
-        }
-
-        .input-group input:focus {
-            border-color: #3b82f6;
-        }
-
-        .start-btn {
-            padding: 10px 40px;
-            font-size: 20px;
-            font-weight: bold;
-            background: #3b82f6;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: 0.3s;
-            font-family: 'Calibri', sans-serif;
-            width: 100%;
-        }
-
-        .start-btn:hover { background: #2563eb; }
-
-        /* التطبيق الأساسي */
         .app-container {
             display: flex;
             flex-direction: row;
@@ -110,16 +31,12 @@
             height: auto; 
             min-height: 98vh;
             position: relative;
-            -webkit-filter: blur(5px);
-            filter: blur(5px); 
-            -webkit-transition: -webkit-filter 0.3s ease;
-            transition: filter 0.3s ease;
         }
 
         .sidebar {
-            width: 320px;
+            width: 300px;
             background-color: #ffffff;
-            padding: 12px 15px; 
+            padding: 10px 15px; 
             display: flex;
             flex-direction: column;
             border-right: 1px solid #e5e7eb; 
@@ -137,16 +54,15 @@
             border-radius: 12px;
             margin-bottom: 10px;
             transform: rotate(-5deg);
-            font-family: 'Calibri', sans-serif;
             background-color: #fef2f2;
             line-height: 1.3;
         }
 
-        .title-container { text-align: right; margin-bottom: 6px; direction: rtl; }
+        .title-container { text-align: right; margin-bottom: 5px; direction: rtl; }
         .title {
             color: #000000;
-            font-size: 20px; 
-            font-weight: 900;
+            font-size: 22px; 
+            font-weight: bold;
             position: relative;
             display: inline-block;
             padding-bottom: 5px;
@@ -154,20 +70,19 @@
         .title::after { content: ''; position: absolute; bottom: 0; right: 0; width: 100%; height: 3px; background-color: #eab308; }
         
         .instruction { 
-            font-size: 11px; 
+            font-size: 13px; 
             color: #4b5563; 
             margin-bottom: 10px; 
             text-align: left; 
             direction: ltr; 
-            line-height: 1.2;
-            font-family: sans-serif; 
+            line-height: 1.3;
         }
         
-        .categories-list { display: flex; flex-direction: column; gap: 4px; direction: rtl; flex-grow: 1; } 
+        .categories-list { display: flex; flex-direction: column; gap: 5px; direction: rtl; flex-grow: 1; } 
         
         .category-btn {
             display: flex; align-items: center; justify-content: flex-start; 
-            padding: 6px 8px; 
+            padding: 6px 10px; 
             background-color: #ffffff;
             border: 2px solid #f3f4f6;
             border-radius: 8px;
@@ -197,6 +112,7 @@
             pointer-events: none;
             transition: opacity 0.2s ease;
             z-index: 50;
+            font-family: Tahoma, sans-serif;
         }
         .category-btn::before {
             content: '';
@@ -215,7 +131,7 @@
         }
         .category-btn:hover::after, .category-btn:hover::before { opacity: 1; }
         
-        .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-left: 10px; flex-shrink: 0; }
+        .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; margin-left: 10px; flex-shrink: 0; }
         
         .cat-text-container { 
             display: flex; 
@@ -229,14 +145,13 @@
         .cat-label-container {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
 
         .cat-label { 
-            font-family: 'Calibri', sans-serif;
-            font-size: 16px; 
+            font-size: 18px; 
             color: #000000;
-            font-weight: normal; 
+            font-weight: bold; 
             white-space: nowrap; 
         } 
         
@@ -247,13 +162,6 @@
             white-space: nowrap;
         }
 
-        .cat-counter { 
-            font-size: 11px; 
-            color: #6b7280; 
-            margin-top: 0px; 
-            font-family: sans-serif; 
-        }
-
         .submit-btn {
             margin-top: 10px;
             width: 100%;
@@ -262,24 +170,22 @@
             color: white;
             border: none;
             border-radius: 8px;
-            font-size: 18px;
+            font-size: 20px;
             font-weight: bold;
             cursor: pointer;
             transition: background 0.3s;
-            font-family: 'Calibri', sans-serif;
         }
         .submit-btn:hover { background-color: #2563eb; }
 
         .text-area {
             flex-grow: 1; 
             background-color: #fefce8; 
-            padding: 20px 4vw; 
+            padding: 20px 3vw; 
             direction: rtl;
         }
 
         .reading-text {
-            font-family: 'Calibri', sans-serif;
-            font-size: 27px; 
+            font-size: 28px; 
             line-height: 2; 
             color: #000000;
             text-align: justify;
@@ -287,7 +193,7 @@
         }
 
         .word {
-            cursor: pointer; padding: 2px 4px; border-radius: 6px; transition: all 0.3s ease;
+            cursor: pointer; padding: 0px 4px; border-radius: 6px; transition: all 0.3s ease;
             border-bottom: 3px solid transparent; display: inline-block;
         }
         .word:hover { background-color: rgba(0,0,0,0.05); }
@@ -300,25 +206,16 @@
 </head>
 <body>
 
-    <div id="welcome-screen">
-        <div class="welcome-box">
-            <h2>Welcome to the Activity</h2>
-            <div class="input-group">
-                <label>My name is:</label>
-                <input type="text" id="student-name" placeholder="Type your name..." autocomplete="off">
-            </div>
-            <button class="start-btn" onclick="startQuiz()">Start</button>
-        </div>
-    </div>
-
     <div class="app-container" id="capture-area">
         <aside class="sidebar">
             <div class="score-stamp" id="score-stamp">
-                <div id="stamp-name"></div>
                 <div id="stamp-score"></div>
             </div>
             <div class="title-container">
-                <h2 class="title">اسْتَخْرِج مِن النَّصِّ</h2>
+                <h2 class="title">
+                    اسْتَخْرِج مِن النَّصِّ
+                    <span style="display: block; font-size: 14px; font-weight: normal; color: #6b7280; font-family: Tahoma, sans-serif; margin-top: 4px; line-height: 1;">Extract from the text</span>
+                </h2>
             </div>
             <p class="instruction">Click an item to hear it & select 1 matching word in the text. Click Submit when done.</p>
             
@@ -333,30 +230,16 @@
     </div>
 
     <script>
-        let studentName = "";
-
-        function startQuiz() {
-            let nameInput = document.getElementById('student-name').value.trim();
-            if (!nameInput) {
-                alert("Please enter your name to start.");
-                return;
-            }
-            studentName = nameInput;
-            document.getElementById('welcome-screen').style.display = 'none';
-            document.getElementById('capture-area').style.webkitFilter = 'none';
-            document.getElementById('capture-area').style.filter = 'none';
-        }
-
         let categories = [
-            { id: 'c1', label: 'فِعْلٌ مُضَارِعٌ', en: 'Present tense verb', color: '#3b82f6' },
-            { id: 'c2', label: 'صِفَات', en: 'Adjectives', color: '#22c55e' },
-            { id: 'c3', label: 'مُفْرَدَ (الرِّياضَات)', en: 'Singular', color: '#f59e0b' },
-            { id: 'c4', label: 'جَمْعَ (هَدَف)', en: 'Plural', color: '#8b5cf6' },
-            { id: 'c5', label: 'جَمْعَ (مُبَارَاة)', en: 'Plural', color: '#06b6d4' },
-            { id: 'c6', label: 'مُفرد (اللاعِبون)', en: 'Singular', color: '#ef4444' }, 
-            { id: 'c7', label: 'مُرَادِفَ (سجَّلَ)', en: 'Synonym', color: '#ec4899' },
-            { id: 'c8', label: 'أُسْلُوب تَفْضِيل', en: 'Superlative style', color: '#14b8a6' },
-            { id: 'c9', label: 'أُسْلُوبَ تَمَنِّي', en: 'Wishing style', color: '#84cc16' }
+            { id: 'c1', label: 'فِعْلًا مُضَارِعًا', en: 'Present tense verb', color: '#3b82f6' },
+            { id: 'c2', label: 'فِعْلًا مَاضِيًا', en: 'Past tense verb', color: '#22c55e' },
+            { id: 'c3', label: 'أُسْلُوبَ تَمَنِّي', en: 'Wishing style', color: '#f59e0b' },
+            { id: 'c4', label: 'أُسْلُوبَ نَفْيٍ', en: 'Negative style', color: '#8b5cf6' },
+            { id: 'c5', label: 'مُرَادِفَ (جِدًّا)', en: 'Synonym', color: '#06b6d4' },
+            { id: 'c6', label: 'مُرَادِفَ (لِلْأَسَفِ)', en: 'Synonym', color: '#ef4444' }, 
+            { id: 'c7', label: 'ضِدَّ (فازَ)', en: 'Antonym', color: '#ec4899' },
+            { id: 'c8', label: 'مُفْرَدَ (مُسَابَقَاتٍ)', en: 'Singular', color: '#14b8a6' },
+            { id: 'c9', label: 'مُفْرَدَ (المِيدَالِيَاتِ)', en: 'Singular', color: '#84cc16' }
         ];
 
         function shuffleArray(array) {
@@ -370,15 +253,15 @@
         shuffleArray(categories);
 
         const rawAnswers = {
-            'c1': ['أَوَدُّ', 'أُخْبِرَكُمْ', 'تَجْعَلُنِي', 'أَشْعُرُ', 'أُشَاهِدُ', 'أُشَجِّعُ', 'أُضِيفُ', 'أَرْجُو', 'أُصْبِحَ'],
-            'c2': ['قَوِيٌّ', 'كَبِيرٌ', 'نَشِيطٌ', 'مَوْهُوبٌ'],
-            'c3': ['الرِّيَاضَةَ'],
-            'c4': ['الأَهْدَافِ'],
-            'c5': ['مُبَارَيَاتِ', 'مُبارَياته'],
-            'c6': ['لَاعِبٍ', 'لَاعِبٌ', 'اللَّاعِبُ'], 
-            'c7': ['أَحْرَزَ'],
-            'c8': ['أُشَجِّعُ أَشْهَرَ لَاعِبٍ فِي إِنْجِلْتِرَا', 'اللَّاعِبُ "مُحَمَّد صَلَاح" أَسْرَعُ لاعِبٍ فِي العالَمِ'],
-            'c9': ['أَرْجُو أَنْ أُصْبِحَ مِثْلَهُ يَوْمًا مَا.']
+            'c1': ['يَحْصُلْ', 'يَتَدَرَّبْ', 'أَرْجُو', 'أُشَارِكَ'],
+            'c2': ['أَقَامَتْ', 'كَانَ', 'وَكَانَ', 'شَارَكْتُ', 'فُزْتُ', 'وَفُزْتُ', 'حَصَلْتُ', 'خَسِرَ'],
+            'c3': ['أَرْجُو أَنْ أُشَارِكَ مَرَّةً أُخْرَى العَامَ القَادِمَ'], 
+            'c4': ['وَلَمْ يَحْصُلْ عَلَى أَيِّ مِيدَالِيَّةٍ', 'لَمْ يَحْصُلْ عَلَى أَيِّ مِيدَالِيَّةٍ'], 
+            'c5': ['لِلْغَايَةِ'],
+            'c6': ['لِسُوءِ الحَظِّ'], 
+            'c7': ['خَسِرَ'],
+            'c8': ['مُسَابَقَةِ', 'المُسَابَقَةِ'],
+            'c9': ['المِيدَالِيَّةِ', 'مِيدَالِيَّةٍ']
         };
 
         function normalizeArabic(text) {
@@ -399,24 +282,10 @@
         const correctAnswers = {};
         for (let catId in rawAnswers) correctAnswers[catId] = rawAnswers[catId].map(normalizeArabic);
 
-        let rawText = `أَوَدُّ أَنْ أُخْبِرَكُمْ أَنَّ الرِّيَاضَةَ تَجْعَلُنِي أَشْعُرُ بِالْمُتْعَةِ، وَذَلِكَ عِنْدَمَا أُشَاهِدُ الدَّوْرِيَّ الإِنْجِلِيزِيَّ، وَ خَاصَةً مُبَارَيَاتِ نَادِي لِيفِرْبُولَ. <br><br> أُشَجِّعُ فَرِيقَ لِيفِرْبُولَ لأَنَّهُ فَرِيقٌ قَوِيٌّ وَ لَهُ تَارِيخٌ كَبِيرٌ فِي البُطُولَاتِ. أُضِيفُ أَنِّي أُشَجِّعُ أَشْهَرَ لَاعِبٍ فِي إِنْجِلْتِرَا -"مُحَمَّد صَلَاح"- لأَنَّهُ لَاعِبٌ نَشِيطٌ وَمَوْهُوبٌ، كَما أَحْرَزَ الكَثِيرَ مِنَ الأَهْدَافِ فِي مُبارَياته. <br><br> فِي رَأْيِي، اللَّاعِبُ "مُحَمَّد صَلَاح" أَسْرَعُ لاعِبٍ فِي العالَمِ، وَأَرْجُو أَنْ أُصْبِحَ مِثْلَهُ يَوْمًا مَا.`;
+        let rawText = `جَدِيرٌ بِالذِّكْرِ أَنَّ الشَّهْرَ المَاضِي أَقَامَتْ مَدْرَسَةُ كُلِّيَّةِ جُمِيرَا اليَوْمَ الرِّيَاضِيَّ فِي المَدِينَةِ الرِّيَاضِيَّةِ فِي دُبَي، وَكَانَ يَوْمًا رَائِعًا وَمُمْتِعًا لِلْغَايَةِ. <br><br> وَمِنَ المُدْهِشِ أَنَّنِي شَارَكْتُ فِي مُسَابَقَةِ الجَرْيِ، وَفُزْتُ بِالمَرْكَزِ الأَوَّلِ، كَمَا أَنَّنِي حَصَلْتُ عَلَى المِيدَالِيَّةِ الذَّهَبِيَّةِ، لَكِنَّ لِسُوءِ الحَظِّ خَسِرَ صَدِيقِي فِي المُسَابَقَةِ وَلَمْ يَحْصُلْ عَلَى أَيِّ مِيدَالِيَّةٍ؛ لِأَنَّهُ لَمْ يَتَدَرَّبْ جَيِّدًا. أَرْجُو أَنْ أُشَارِكَ مَرَّةً أُخْرَى العَامَ القَادِمَ. فِي رَأْيِي، اليَوْمُ الرِّيَاضِيُّ أَمْتَعُ مِنَ اليَوْمِ الدِّرَاسِيِّ.`;
 
-        const phrasesToWrap = [
-            "أُشَجِّعُ أَشْهَرَ لَاعِبٍ فِي إِنْجِلْتِرَا",
-            `اللَّاعِبُ "مُحَمَّد صَلَاح" أَسْرَعُ لاعِبٍ فِي العالَمِ`,
-            "أَرْجُو أَنْ أُصْبِحَ مِثْلَهُ يَوْمًا مَا."
-        ];
-
-        let tempText = rawText;
-        phrasesToWrap.forEach((phrase, i) => {
-            tempText = tempText.replace(phrase, `__PHRASE${i}__`);
-        });
-        
-        let processedHTML = tempText.replace(/([\u0600-\u06FF]+)/g, '<span class="word">$1</span>');
-        
-        phrasesToWrap.forEach((phrase, i) => {
-            processedHTML = processedHTML.replace(`__PHRASE${i}__`, `<span class="word">${phrase}</span>`);
-        });
+        // إزالة خاصية الدمج وجعل كل كلمة في النص فردية ومستقلة تماماً
+        let processedHTML = rawText.replace(/([\u0600-\u06FF]+)/g, '<span class="word">$1</span>');
 
         const textContainer = document.getElementById('text-container');
         textContainer.innerHTML = processedHTML;
@@ -429,7 +298,34 @@
         const categoriesContainer = document.getElementById('categories-container');
         let activeCategoryId = null;
         let activeColor = null;
-        let userSelections = {};
+        let userSelections = {}; // يخزن مصفوفة من العناصر (الكلمات) لكل تصنيف
+        let phraseSpanGroups = []; // لحفظ الكلمات التي تشكل الجمل المطلوبة
+
+        // إعداد مجموعات الجمل المخفية لتسهيل اختيار الجملة كاملة بضغطة واحدة
+        let allWordSpans = Array.from(document.querySelectorAll('.word'));
+        let spanWords = allWordSpans.map(s => normalizeArabic(s.textContent));
+
+        Object.keys(correctAnswers).forEach(catId => {
+            correctAnswers[catId].forEach(ans => {
+                let normAnsWords = ans.split(' ');
+                if (normAnsWords.length > 1) { // إذا كانت الإجابة جملة وليست كلمة واحدة
+                    let len = normAnsWords.length;
+                    for (let i = 0; i <= spanWords.length - len; i++) {
+                        let match = true;
+                        for (let j = 0; j < len; j++) {
+                            if (spanWords[i+j] !== normAnsWords[j]) {
+                                match = false; break;
+                            }
+                        }
+                        if (match) {
+                            let group = [];
+                            for(let j = 0; j < len; j++) group.push(allWordSpans[i+j]);
+                            phraseSpanGroups.push({ catId: catId, spans: group });
+                        }
+                    }
+                }
+            });
+        });
 
         function playCategoryAudio(text) {
             if ('speechSynthesis' in window) {
@@ -451,8 +347,6 @@
                 playCategoryAudio(cat.label);
                 selectCategory(cat.id, cat.color, btn);
             };
-            
-            let possibleAnswersCount = rawAnswers[cat.id].length;
 
             btn.innerHTML = `
                 <span class="dot" style="background-color: ${cat.color};"></span>
@@ -461,7 +355,6 @@
                         <span class="cat-label">${cat.label}</span>
                         <span class="cat-status" id="status-${cat.id}"></span>
                     </div>
-                    <span class="cat-counter" id="counter-${cat.id}">(${possibleAnswersCount} possible answers)</span>
                 </div>
             `;
             categoriesContainer.appendChild(btn);
@@ -482,40 +375,81 @@
             activeColor = color;
         }
 
-        const allWordSpans = document.querySelectorAll('.word');
-        Array.from(allWordSpans).forEach(span => {
+        // دالة مسؤولة عن تلوين الكلمات بناءً على الاختيارات
+        function updateSpanColors() {
+            // إزالة الألوان من جميع الكلمات أولاً
+            allWordSpans.forEach(s => {
+                s.style.backgroundColor = "";
+                s.style.borderBottomColor = "transparent";
+            });
+
+            // ترتيب الفئات لتلوين الجمل الكبيرة أولاً ثم الكلمات الفردية فوقها
+            let activeCats = categories.filter(cat => userSelections[cat.id]);
+            activeCats.sort((a, b) => userSelections[b.id].length - userSelections[a.id].length);
+
+            activeCats.forEach(cat => {
+                userSelections[cat.id].forEach(span => {
+                    span.style.backgroundColor = hexToRgba(cat.color, 0.3);
+                    span.style.borderBottomColor = cat.color;
+                });
+            });
+        }
+
+        allWordSpans.forEach(span => {
             span.onclick = function() {
                 if (!activeCategoryId) {
                     alert("الرجاء الضغط على المطلوب من القائمة الجانبية أولاً.");
                     return;
                 }
                 
-                if (userSelections[activeCategoryId]) {
-                    let prevSpan = userSelections[activeCategoryId];
-                    prevSpan.style.backgroundColor = "";
-                    prevSpan.style.borderBottomColor = "transparent";
+                let isPhraseCategory = correctAnswers[activeCategoryId].some(ans => ans.includes(' '));
+                let selectedSpans = [this]; // الافتراضي: اختيار الكلمة التي تم الضغط عليها فقط
+
+                // إذا كان المطلوب هو جملة (مثل النفي أو التمني) وتم الضغط على أي كلمة من كلماتها، تتظلل كلها
+                if (isPhraseCategory) {
+                    let possibleGroups = phraseSpanGroups.filter(g => g.catId === activeCategoryId && g.spans.includes(this));
+                    if (possibleGroups.length > 0) {
+                        possibleGroups.sort((a,b) => b.spans.length - a.spans.length); // اختيار أطول تطابق للجملة
+                        selectedSpans = possibleGroups[0].spans;
+                    }
                 }
 
-                userSelections[activeCategoryId] = this;
-                this.style.backgroundColor = hexToRgba(activeColor, 0.3);
-                this.style.borderBottomColor = activeColor;
+                userSelections[activeCategoryId] = selectedSpans;
                 
                 let statusEl = document.getElementById(`status-${activeCategoryId}`);
                 statusEl.innerText = " (تم الاختيار)";
                 statusEl.style.color = "#3b82f6";
                 statusEl.style.display = 'inline-block';
+
+                updateSpanColors();
             };
         });
 
         function revealAllAnswers() {
-            Array.from(allWordSpans).forEach(span => {
-                let cleanWord = normalizeArabic(span.textContent);
-                let matchedCats = categories.filter(cat => correctAnswers[cat.id].includes(cleanWord));
-                
-                if (matchedCats.length > 0) {
-                    let catColor = matchedCats[0].color; 
-                    span.style.borderBottom = `3px dashed ${catColor}`;
-                    span.style.backgroundColor = hexToRgba(catColor, 0.15);
+            allWordSpans.forEach(s => {
+                s.style.backgroundColor = "";
+                s.style.borderBottom = "3px solid transparent";
+            });
+
+            let cats = categories.slice();
+            cats.forEach(cat => {
+                let isPhrase = correctAnswers[cat.id].some(ans => ans.includes(' '));
+                if (isPhrase) {
+                    let group = phraseSpanGroups.find(g => g.catId === cat.id);
+                    if (group) {
+                        group.spans.forEach(span => {
+                            span.style.borderBottom = `3px dashed ${cat.color}`;
+                            span.style.backgroundColor = hexToRgba(cat.color, 0.15);
+                        });
+                    }
+                } else {
+                    allWordSpans.forEach(span => {
+                        let cleanWord = normalizeArabic(span.textContent);
+                        if (correctAnswers[cat.id].includes(cleanWord)) {
+                            span.style.borderBottom = `3px dashed ${cat.color}`;
+                            span.style.backgroundColor = hexToRgba(cat.color, 0.15);
+                        }
+                    });
                 }
             });
         }
@@ -526,11 +460,12 @@
             
             categories.forEach(cat => {
                 let statusEl = document.getElementById(`status-${cat.id}`);
-                let selectedSpan = userSelections[cat.id];
+                let selectedSpans = userSelections[cat.id];
                 
-                if (selectedSpan) {
-                    let cleanWord = normalizeArabic(selectedSpan.textContent);
-                    if (correctAnswers[cat.id].includes(cleanWord)) {
+                if (selectedSpans && selectedSpans.length > 0) {
+                    // دمج الكلمات المحددة للتحقق منها
+                    let cleanCombinedWord = selectedSpans.map(s => normalizeArabic(s.textContent)).join(" ");
+                    if (correctAnswers[cat.id].includes(cleanCombinedWord)) {
                         score++;
                         statusEl.innerText = ' ✔ صحيح';
                         statusEl.style.color = '#10b981';
@@ -546,7 +481,6 @@
             });
 
             let stamp = document.getElementById('score-stamp');
-            document.getElementById('stamp-name').innerText = studentName;
             document.getElementById('stamp-score').innerText = `You got ${score}/${total}!`;
             stamp.style.display = 'block';
 
@@ -562,11 +496,10 @@
                     console.log("CORS prevented capturing parent iframe. Capturing current frame instead.");
                 }
 
-                // إضافة حماية في حال عدم توفر مكتبة التصوير
                 if (typeof html2canvas !== 'undefined') {
                     html2canvas(targetElement, { scale: 2 }).then(canvas => {
                         let link = document.createElement('a');
-                        link.download = `${studentName.replace(/\s+/g, '_')}_Result.png`;
+                        link.download = `Result.png`;
                         link.href = canvas.toDataURL('image/png');
                         link.click();
                         revealAllAnswers();

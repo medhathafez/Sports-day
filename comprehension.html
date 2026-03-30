@@ -6,292 +6,216 @@
     <meta name="google" content="notranslate">
     <title>نشاط القراءة والفهم - الرياضة</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700;900&display=swap" rel="stylesheet">
-    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Noto Naskh Arabic', serif;
+            font-family: 'Simplified Arabic', 'Traditional Arabic', Tahoma, serif;
             background-color: #f3f4f6;
             color: #1f2937;
             padding: 20px;
         }
 
-        /* شاشة الترحيب */
-        .welcome-screen {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(255, 255, 255, 0.98);
-            z-index: 2000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            direction: ltr;
+        #main-content { 
+            display: block; 
+            max-width: 900px; 
+            margin: 0 auto; 
         }
-
-        .welcome-box {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            font-family: sans-serif;
-        }
-
-        .welcome-box h2 { color: #2563eb; margin-bottom: 15px; }
-        .welcome-box p { color: #6b7280; margin-bottom: 20px; font-size: 14px; }
         
-        .welcome-box input {
-            width: 100%; padding: 12px; border: 2px solid #e5e7eb;
-            border-radius: 8px; font-size: 16px; margin-bottom: 20px;
-            outline: none; text-align: center;
-        }
-        .welcome-box input:focus { border-color: #2563eb; }
-
-        .start-btn {
-            background-color: #2563eb; color: white; border: none;
-            padding: 12px 30px; border-radius: 8px; font-size: 18px;
-            font-weight: bold; cursor: pointer; width: 100%;
-        }
-        .start-btn:disabled { background-color: #9ca3af; cursor: not-allowed; }
-
-        /* منطقة المحتوى الرئيسي */
-        #main-content { display: none; max-width: 800px; margin: 0 auto; }
-        
-        /* المنطقة التي سيتم تصويرها */
         #capture-area {
             background-color: #ffffff;
             padding: 30px;
             border-radius: 15px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             margin-bottom: 20px;
+            width: 100%;
         }
 
-        .student-badge {
+        /* تعليمات القراءة */
+        .instruction-box {
+            text-align: center;
+            margin-bottom: 25px;
             background-color: #eff6ff;
-            color: #1e3a8a;
-            padding: 10px 15px;
-            border-radius: 8px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #bfdbfe;
+        }
+        .arabic-inst {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1e40af;
+            margin-bottom: 5px;
+        }
+        .english-inst {
+            font-size: 22px;
+            color: #4b5563;
+            direction: ltr;
             font-family: sans-serif;
             font-weight: bold;
-            display: inline-block;
-            margin-bottom: 20px;
-            direction: ltr;
         }
 
-        /* نص القراءة */
         .reading-text {
-            font-size: 18px; /* حجم الخط المطلوب */
+            font-size: 28px; 
             line-height: 2.2;
             background-color: #fffbeb;
-            padding: 20px;
+            padding: 25px;
             border-radius: 10px;
-            border-right: 5px solid #f59e0b;
-            margin-bottom: 30px;
+            border-right: 6px solid #f59e0b;
+            margin-bottom: 35px;
             text-align: justify;
             font-weight: bold;
         }
 
-        /* الأسئلة */
         .question-card {
-            margin-bottom: 25px;
-            padding: 20px;
+            margin-bottom: 30px;
+            padding: 25px;
             background: #f9fafb;
             border-radius: 10px;
             border: 1px solid #e5e7eb;
+            width: 100%;
         }
 
         .question-title {
-            font-size: 18px; 
-            font-weight: 900; 
-            margin-bottom: 15px; 
+            font-size: 26px; 
+            font-weight: bold; 
+            margin-bottom: 20px; 
             color: #111827;
-            display: flex;
-            align-items: center;
         }
 
-        /* أيقونة الترجمة والـ Tooltip */
-        .hover-translate-container {
-            position: relative;
-            display: inline-block;
-            margin-left: 10px;
-            cursor: help;
-        }
-        .hover-translate-container .icon {
-            font-size: 20px;
-            color: #3b82f6;
-            background: #eff6ff;
-            border-radius: 50%;
-            padding: 2px;
-        }
-        .hover-translate-container .tooltip-text {
-            visibility: hidden;
-            background-color: #1f2937;
-            color: #fff;
-            text-align: center;
-            padding: 8px 12px;
-            border-radius: 6px;
-            position: absolute;
-            z-index: 10;
-            bottom: 130%;
-            left: 50%;
-            transform: translateX(-50%);
-            white-space: nowrap;
-            font-size: 15px;
-            font-family: sans-serif;
-            font-weight: normal;
-            opacity: 0;
-            transition: opacity 0.3s;
-            direction: ltr;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        /* المثلث الصغير تحت الـ tooltip */
-        .hover-translate-container .tooltip-text::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -5px;
-            border-width: 5px;
-            border-style: solid;
-            border-color: #1f2937 transparent transparent transparent;
-        }
-        .hover-translate-container:hover .tooltip-text {
-            visibility: visible;
-            opacity: 1;
-        }
-
+        /* تنسيقات الخيارات المتعددة */
         .option-label {
-            display: block; padding: 12px 15px; margin-bottom: 10px;
-            background-color: #ffffff; border: 2px solid #d1d5db;
-            border-radius: 8px; cursor: pointer; transition: all 0.2s;
-            font-size: 16px; font-weight: 700; line-height: 1.6;
+            display: block; 
+            padding: 15px 20px; 
+            margin-bottom: 15px;
+            background-color: #ffffff; 
+            border: 2px solid #d1d5db;
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.2s;
+            font-size: 24px; 
+            font-weight: bold; 
+            line-height: 1.8;
         }
         
         .option-label:hover { border-color: #9ca3af; background-color: #f3f4f6; }
-        input[type="radio"] { margin-left: 10px; transform: scale(1.2); }
+        input[type="radio"] { margin-left: 15px; transform: scale(1.5); cursor: pointer; }
         input[type="radio"]:checked + span { color: #2563eb; }
         .option-label.selected { border-color: #2563eb; background-color: #eff6ff; }
 
-        /* تنسيقات الإجابة الصحيحة والخاطئة بعد التقييم */
+        /* الألوان بعد التقييم */
         .option-label.correct { border-color: #10b981; background-color: #ecfdf5; color: #065f46; }
         .option-label.wrong { border-color: #ef4444; background-color: #fef2f2; color: #991b1b; }
 
         .submit-btn {
             background-color: #10b981; color: white; border: none;
-            padding: 15px 40px; border-radius: 50px; font-size: 20px;
+            padding: 15px 40px; border-radius: 50px; font-size: 26px;
             font-weight: bold; cursor: pointer; display: block;
-            margin: 0 auto; width: 100%; max-width: 300px;
-            font-family: 'Noto Naskh Arabic', serif;
+            margin: 0 auto; width: 100%; max-width: 350px;
+            font-family: 'Simplified Arabic', serif;
         }
         .submit-btn:hover { background-color: #059669; }
 
         #result-box {
             display: none;
             text-align: center;
-            margin-top: 20px;
+            margin-top: 25px;
             padding: 20px;
             border-radius: 10px;
             background-color: #1e40af;
             color: white;
             font-family: sans-serif;
-            font-size: 24px;
+            font-size: 28px;
             font-weight: bold;
             direction: ltr;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            #capture-area { padding: 15px; }
+            .arabic-inst { font-size: 24px; }
+            .english-inst { font-size: 18px; }
+            .reading-text { font-size: 22px; }
+            .question-title { font-size: 22px; }
+            .option-label { font-size: 20px; padding: 12px; }
+            .submit-btn { font-size: 22px; }
+            input[type="radio"] { transform: scale(1.2); }
         }
     </style>
 </head>
 <body>
 
-    <div id="welcome-screen" class="welcome-screen">
-        <div class="welcome-box">
-            <h2>Reading Comprehension</h2>
-            <p>Please enter your name in English to start</p>
-            <input type="text" id="student-name" placeholder="Student Name (English)" pattern="[A-Za-z\s]+">
-            <button id="start-btn" class="start-btn" disabled>Start Activity</button>
-        </div>
-    </div>
-
     <div id="main-content">
         <div id="capture-area">
-            <div id="display-name" class="student-badge"></div>
             
+            <div class="instruction-box">
+                <p class="arabic-inst">اِقْرَأْ جَيِّدًا ثُمَّ أَجِبْ عَنِ الْأَسْئِلَةِ التَّالِيَةِ</p>
+                <p class="english-inst">Read carefully, then answer the following questions</p>
+            </div>
+
             <div class="reading-text">
-                أَوَدُّ أَنْ أُخْبِرَكُمْ أَنَّ الرِّيَاضَةَ تَجْعَلُنِي أَشْعُرُ بِالْمُتْعَةِ، وَذَلِكَ عِنْدَمَا أُشَاهِدُ الدَّوْرِيَّ الإِنْجِلِيزِيَّ، وَ خَاصَةً مُبَارَيَاتِ نَادِي لِيفِرْبُولَ. أُشَجِّعُ فَرِيقَ لِيفِرْبُولَ لأَنَّهُ فَرِيقٌ قَوِيٌّ وَ لَهُ تَارِيخٌ كَبِيرٌ فِي البُطُولَاتِ. أُضِيفُ أَنِّي أُشَجِّعُ أَشْهَرَ لَاعِبٍ فِي إِنْجِلْتِرَا -"مُحَمَّد صَلَاح" - لأَنَّهُ لَاعِبٌ نَشِيطٌ وَمَوْهُوبٌ، كَما أَحْرَزَ الكَثِيرَ مِنَ الأَهْدَافِ فِي مُبارَياته.
-                فِي رَأْيِي، اللَّاعِبُ "مُحَمَّد صَلَاح" أَسْرَعُ لاعِبٍ فِي العالَمِ، وَأَرْجُو أَنْ أُصْبِحَ مِثْلَهُ يَوْمًا مَا.
+                جَدِيرٌ بِالذِّكْرِ أَنَّ الشَّهْرَ الْمَاضِيَ أَقَامَتْ مَدْرَسَةُ كُلِّيَّةِ جُمِيرَا الْيَوْمَ الرِّيَاضِيَّ فِي الْمَدِينَةِ الرِّيَاضِيَّةِ فِي دُبَي، وَكَانَ يَوْمًا رَائِعًا وَمُمْتِعًا لِلْغَايَةِ. وَمِنَ الْمُدْهِشِ أَنَّنِي شَارَكْتُ فِي مُسَابَقَةِ الْجَرْيِ، وَفُزْتُ بِالْمَرْكَزِ الْأَوَّلِ، كَمَا أَنَّنِي حَصَلْتُ عَلَى الْمِيدَالِيَّةِ الذَّهَبِيَّةِ، لَكِنْ لِسُوءِ الْحَظِّ خَسِرَ صَدِيقِي فِي الْمُسَابَقَةِ وَلَمْ يَحْصُلْ عَلَى أَيِّ مِيدَالِيَّةٍ؛ لِأَنَّهُ لَمْ يَتَدَرَّبْ جَيِّدًا. أَرْجُو أَنْ أُشَارِكَ مَرَّةً أُخْرَى الْعَامَ الْقَادِمَ. فِي رَأْيِي، الْيَوْمُ الرِّيَاضِيُّ أَمْتَعُ مِنَ الْيَوْمِ الدِّرَاسِيِّ.
             </div>
 
             <div id="quiz-container"></div>
-            
             <div id="result-box"></div>
+            
         </div>
 
-        <button id="submit-btn" class="submit-btn">إرسال الإجابات (Submit)</button>
+        <button id="submit-btn" class="submit-btn">إرسال وتصوير (Submit)</button>
     </div>
 
     <script>
-        // 1. قاعدة بيانات الأسئلة المبسطة للصف السابع
         const questionsData = [
             {
-                question: "مَا فَائِدَةُ الرِّيَاضَةِ؟",
-                enTranslation: "What is the benefit of sports?",
+                question: "أَيْنَ أُقِيمَ الْيَوْمُ الرِّيَاضِيُّ؟",
                 options: [
-                    { text: "الرِّيَاضَةُ تَجْعَلُنِي أَشْعُرُ بِالمُتْعَةِ عِنْدَ مُشَاهَدَةِ المُبَارَيَاتِ.", correct: true },
-                    { text: "الرِّيَاضَةُ تُسَاعِدُ عَلَى النَّوْمِ مُبَكِّرًا بَعْدَ المَدْرَسَةِ.", correct: false },
-                    { text: "الرِّيَاضَةُ تَجْعَلُنِي أَشْعُرُ بِالمَلَلِ الشَّدِيدِ.", correct: false },
-                    { text: "الرِّيَاضَةُ مُفِيدَةٌ فَقَطْ لِلَّاعِبِينَ فِي المَلْعَبِ.", correct: false }
+                    { text: "أُقِيمَ الْيَوْمُ الرِّيَاضِيُّ فِي الْمَدِينَةِ الرِّيَاضِيَّةِ فِي مَدِينَةِ دُبَي.", correct: true },
+                    { text: "أُقِيمَ الْيَوْمُ الرِّيَاضِيُّ فِي مَلْعَبِ الْمَدْرَسَةِ الدَّاخِلِيِّ الْمُغْلَقِ.", correct: false },
+                    { text: "أُقِيمَ الْيَوْمُ الرِّيَاضِيُّ فِي حَدِيقَةِ الْحَيِّ الْمُجَاوِرَةِ لِلْمَدْرَسَةِ.", correct: false },
+                    { text: "أُقِيمَ الْيَوْمُ الرِّيَاضِيُّ فِي نَادِي الرِّيَاضَةِ بِإِمَارَةِ أَبُو ظَبْي.", correct: false }
                 ]
             },
             {
-                question: "عَلِّلْ: هُوَ يُشَجِّعُ نَادِيَ لِيفَرْبُولْ.",
-                enTranslation: "Give reason: Why does he support Liverpool club?",
+                question: "كَيْفَ كَانَ الْيَوْمُ الرِّيَاضِيُّ حَسَبَ وَصْفِ الْكَاتِبِ؟",
                 options: [
-                    { text: "لِأَنَّهُ فَرِيقٌ قَوِيٌّ وَلَهُ تَارِيخٌ كَبِيرٌ فِي البُطُولَاتِ.", correct: true },
-                    { text: "لِأَنَّهُ النَّادِي الوَحِيدُ فِي إِنْجِلْتِرَا.", correct: false },
-                    { text: "لِأَنَّ جَمِيعَ أَصْدِقَائِهِ يُشَجِّعُونَ هَذَا الفَرِيقَ.", correct: false },
-                    { text: "لِأَنَّ مَلْعَبَ النَّادِي قَرِيبٌ مِنْ مَنْزِلِهِ.", correct: false }
+                    { text: "كَانَ الْيَوْمُ الرِّيَاضِيُّ يَوْمًا مُمِلًّا وَمُتْعِبًا جِدًّا لِلْجَمِيعِ.", correct: false },
+                    { text: "كَانَ الْيَوْمُ الرِّيَاضِيُّ يَوْمًا عَادِيًّا لَمْ يَحْدُثْ فِيهِ شَيْءٌ مُمَيَّزٌ.", correct: false },
+                    { text: "كَانَ الْيَوْمُ الرِّيَاضِيُّ يَوْمًا رَائِعًا وَمُمْتِعًا لِلْغَايَةِ.", correct: true },
+                    { text: "كَانَ الْيَوْمُ الرِّيَاضِيُّ يَوْمًا حَزِينًا بِسَبَبِ خَسَارَةِ صَدِيقِهِ فَقَطْ.", correct: false }
                 ]
             },
             {
-                question: "دَلِّلْ: مُحَمَّدُ صَلَاح لَاعِبٌ مُحْتَرِفٌ.",
-                enTranslation: "Provide evidence: Mohamed Salah is a professional player.",
+                question: "مَا الْمُسَابَقَةُ الَّتِي شَارَكَ فِيهَا الطَّالِبُ الْمُتَحَدِّثُ؟",
                 options: [
-                    { text: "لِأَنَّهُ نَشِيطٌ وَمَوْهُوبٌ وَيُسَجِّلُ الكَثِيرَ مِنَ الأَهْدَافِ.", correct: true },
-                    { text: "لِأَنَّهُ يَلْعَبُ كُرَةَ القَدَمِ مَعَ أَصْدِقَائِهِ كُلَّ يَوْمٍ.", correct: false },
-                    { text: "لِأَنَّهُ يُفَضِّلُ الجُلُوسَ وَلَا يُشَارِكُ فِي المُبَارَيَاتِ.", correct: false },
-                    { text: "لِأَنَّهُ أَكْبَرُ لَاعِبٍ فِي الفَرِيقِ وَلَا يَرْكُضُ.", correct: false }
+                    { text: "شَارَكَ الطَّالِبُ فِي مُسَابَقَةِ كُرَةِ الْقَدَمِ مَعَ فَرِيقِ الْمَدْرَسَةِ.", correct: false },
+                    { text: "شَارَكَ الطَّالِبُ فِي مُسَابَقَةِ الْجَرْيِ وَفَازَ بِالْمَرْكَزِ الْأَوَّلِ.", correct: true },
+                    { text: "شَارَكَ الطَّالِبُ فِي مُسَابَقَةِ السِّبَاحَةِ وَحَصَلَ عَلَى مِيدَالِيَّةٍ فِضِّيَّةٍ.", correct: false },
+                    { text: "شَارَكَ الطَّالِبُ فِي مُسَابَقَةِ الْقَفْزِ الطَّوِيلِ وَلَمْ يَفُزْ بِأَيِّ جَائِزَةٍ.", correct: false }
                 ]
             },
             {
-                question: "مَاذَا يَتَمَنَّى الكَاتِبُ فِي المُسْتَقْبَلِ؟",
-                enTranslation: "What does the writer wish for in the future?",
+                question: "مَنْ خَسِرَ فِي الْمُسَابَقَةِ، وَمَا السَّبَبُ فِي ذَلِكَ؟",
                 options: [
-                    { text: "يَتَمَنَّى أَنْ يُصْبِحَ مِثْلَ اللَّاعِبِ مُحَمَّد صَلَاح.", correct: true },
-                    { text: "يَتَمَنَّى أَنْ يُسَافِرَ لِيَعْمَلَ مُدَرِّبًا.", correct: false },
-                    { text: "يَتَمَنَّى أَنْ يَشْتَرِيَ نَادِي لِيفِرْبُول.", correct: false },
-                    { text: "يَتَمَنَّى أَنْ يَلْعَبَ كُرَةَ السَّلَّةِ فَقَطْ.", correct: false }
+                    { text: "خَسِرَ الطَّالِبُ نَفْسُهُ فِي الْمُسَابَقَةِ لِأَنَّهُ كَانَ مَرِيضًا يَوْمَهَا.", correct: false },
+                    { text: "خَسِرَ الْفَرِيقُ الْمُنَافِسُ لِأَنَّهُمْ لَمْ يَلْتَزِمُوا بِقَوَاعِدِ اللَّعِبِ.", correct: false },
+                    { text: "خَسِرَ صَدِيقُهُ فِي الْمُسَابَقَةِ لِأَنَّهُ سَقَطَ عَلَى الْأَرْضِ أَثْنَاءَ الْجَرْيِ.", correct: false },
+                    { text: "خَسِرَ صَدِيقُهُ فِي الْمُسَابَقَةِ لِأَنَّهُ لَمْ يَتَدَرَّبْ جَيِّدًا قَبْلَهَا.", correct: true }
                 ]
             },
             {
-                question: "بِمَاذَا يَتَمَيَّزُ اللَّاعِبُ 'مُحَمَّد صَلَاح' بَدَنِيًّا فِي رَأْيِ الكَاتِبِ؟",
-                enTranslation: "What physically distinguishes the player 'Mohamed Salah' in the writer's opinion?",
+                question: "مَا رَأْيُ الْكَاتِبِ فِي الْيَوْمِ الرِّيَاضِيِّ مُقَارَنَةً بِالْيَوْمِ الدِّرَاسِيِّ؟",
                 options: [
-                    { text: "هُوَ أَسْرَعُ لَاعِبٍ فِي العَالَمِ.", correct: true },
-                    { text: "هُوَ أَطْوَلُ لَاعِبٍ فِي الفَرِيقِ.", correct: false },
-                    { text: "يَمْتَلِكُ قُوَّةً بَدَنِيَّةً ضَعِيفَةً.", correct: false },
-                    { text: "هُوَ أَقْوَى مُدَافِعٍ فِي الدَّوْرِي.", correct: false }
+                    { text: "يَرَى الْكَاتِبُ أَنَّ الْيَوْمَ الرِّيَاضِيَّ أَمْتَعُ مِنَ الْيَوْمِ الدِّرَاسِيِّ.", correct: true },
+                    { text: "يَرَى الْكَاتِبُ أَنَّ الْيَوْمَ الدِّرَاسِيَّ أَمْتَعُ وَأَفْضَلُ مِنَ الْيَوْمِ الرِّيَاضِيِّ.", correct: false },
+                    { text: "يَرَى الْكَاتِبُ أَنَّ الْيَوْمَ الرِّيَاضِيَّ وَالْيَوْمَ الدِّرَاسِيَّ مُمِلَّانِ بِنَفْسِ الدَّرَجَةِ.", correct: false },
+                    { text: "يَرَى الْكَاتِبُ أَنَّ الْيَوْمَ الرِّيَاضِيَّ مُخَصَّصٌ فَقَطْ لِلَّاعِبِينَ الْمُحْتَرِفِينَ.", correct: false }
                 ]
             }
         ];
 
-        let studentName = "";
-
-        // 2. دالة لخلط المصفوفات (الأسئلة والإجابات)
+        // دالة لخلط المصفوفة (الخيارات) بشكل عشوائي
         function shuffleArray(array) {
             for (let i = array.length - 1; i > 0; i--) {
                 const j = Math.floor(Math.random() * (i + 1));
@@ -300,57 +224,20 @@
             return array;
         }
 
-        // 3. شاشة البداية
-        const nameInput = document.getElementById('student-name');
-        const startBtn = document.getElementById('start-btn');
-        const welcomeScreen = document.getElementById('welcome-screen');
-        const mainContent = document.getElementById('main-content');
-        const displayName = document.getElementById('display-name');
-
-        nameInput.addEventListener('input', () => {
-            if (/^[A-Za-z\s]+$/.test(nameInput.value.trim())) {
-                startBtn.disabled = false;
-            } else {
-                startBtn.disabled = true;
-            }
-        });
-
-        startBtn.addEventListener('click', () => {
-            studentName = nameInput.value.trim();
-            displayName.innerText = `Student: ${studentName}`;
-            welcomeScreen.style.display = 'none';
-            mainContent.style.display = 'block';
-            renderQuiz();
-        });
-
-        // 4. بناء وعرض الأسئلة
         function renderQuiz() {
             const container = document.getElementById('quiz-container');
             container.innerHTML = '';
-            
-            // خلط ترتيب الأسئلة
-            const shuffledQuestions = shuffleArray([...questionsData]);
 
-            shuffledQuestions.forEach((q, qIndex) => {
+            questionsData.forEach((q, qIndex) => {
                 const qCard = document.createElement('div');
                 qCard.className = 'question-card';
                 
-                // بناء عنوان السؤال مع أيقونة الترجمة
                 const qTitle = document.createElement('div');
                 qTitle.className = 'question-title';
-                
-                const translateSpan = document.createElement('span');
-                translateSpan.className = 'hover-translate-container';
-                translateSpan.innerHTML = `<span class="icon">🌐</span><span class="tooltip-text">${q.enTranslation}</span>`;
-                
-                const textSpan = document.createElement('span');
-                textSpan.innerText = `${qIndex + 1}- ${q.question}`;
-
-                qTitle.appendChild(translateSpan);
-                qTitle.appendChild(textSpan);
+                qTitle.innerText = `${qIndex + 1}- ${q.question}`;
                 qCard.appendChild(qTitle);
 
-                // خلط ترتيب الإجابات
+                // إنشاء نسخة مخلوطة من الخيارات لكل سؤال
                 const shuffledOptions = shuffleArray([...q.options]);
 
                 shuffledOptions.forEach((opt, optIndex) => {
@@ -362,7 +249,6 @@
                     input.name = `question-${qIndex}`;
                     input.value = opt.correct; 
                     
-                    // تغيير تنسيق الإطار عند التحديد
                     input.addEventListener('change', () => {
                         const allLabels = qCard.querySelectorAll('.option-label');
                         allLabels.forEach(l => l.classList.remove('selected'));
@@ -381,31 +267,29 @@
             });
         }
 
-        // 5. حساب النتيجة وتحميل الصورة
+        renderQuiz();
+
         document.getElementById('submit-btn').addEventListener('click', () => {
             const allQuestions = document.querySelectorAll('.question-card');
-            let score = 0;
             let answeredAll = true;
+            let score = 0;
 
             allQuestions.forEach(card => {
                 const selected = card.querySelector('input[type="radio"]:checked');
-                if (!selected) {
-                    answeredAll = false;
-                }
+                if (!selected) answeredAll = false;
             });
 
             if (!answeredAll) {
-                alert("الرجاء الإجابة على جميع الأسئلة قبل الإرسال.\nPlease answer all questions.");
+                alert("الرَّجَاءُ الْإِجَابَةُ عَلَى جَمِيعِ الْأَسْئِلَةِ قَبْلَ الْإِرْسَالِ.\nPlease answer all questions.");
                 return;
             }
 
-            // إخفاء زر الإرسال وتقييم الإجابات
             document.getElementById('submit-btn').style.display = 'none';
 
             allQuestions.forEach(card => {
                 const inputs = card.querySelectorAll('input[type="radio"]');
                 inputs.forEach(input => {
-                    input.disabled = true; // تعطيل التعديل
+                    input.disabled = true;
                     const label = input.closest('label');
                     
                     if (input.value === "true") {
@@ -421,18 +305,15 @@
                 }
             });
 
-            // عرض النتيجة
             const resultBox = document.getElementById('result-box');
             resultBox.innerText = `Score: You got ${score} out of 5`;
             resultBox.style.display = 'block';
 
-            // تأخير بسيط للتأكد من تحديث الألوان قبل التقاط الصورة
             setTimeout(() => {
                 const captureArea = document.getElementById('capture-area');
-                
                 html2canvas(captureArea, { backgroundColor: "#ffffff", scale: 2 }).then(canvas => {
                     const link = document.createElement('a');
-                    link.download = `${studentName.replace(/\s+/g, '_')}_Result.png`;
+                    link.download = `Activity_Result.png`;
                     link.href = canvas.toDataURL("image/png");
                     link.click();
                 });

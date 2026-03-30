@@ -138,10 +138,63 @@
         .main-text { font-size: 26px; font-weight: 900; color: #1f2937; }
         .main-icon { font-size: 26px; }
 
-        /* ================= منطقة المحتوى والأسئلة ================= */
+        /* ================= التصميم الشبكي (المحتوى + الشريط الجانبي الأيسر) ================= */
+        .main-layout {
+            display: flex;
+            flex-direction: row; /* العناصر تترتب من اليمين لليسار بسبب dir=rtl */
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 30px 20px 30px;
+            flex-grow: 1;
+        }
+
         .content-area {
-            flex-grow: 1; padding: 0 30px 20px 30px; width: 100%; max-width: 1000px; 
-            margin: 0 auto; display: flex; flex-direction: column; gap: 15px; 
+            flex: 2.5; 
+            display: flex; flex-direction: column; gap: 15px; 
+        }
+
+        .instructions-sidebar {
+            flex: 1;
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid #e5e7eb;
+            direction: ltr; /* اتجاه النص من اليسار لليمين */
+            text-align: left;
+            height: fit-content;
+            font-family: sans-serif;
+        }
+
+        .instructions-sidebar h3 {
+            color: #111827;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 10px;
+        }
+
+        .instructions-sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .instructions-sidebar li {
+            font-size: 15px;
+            color: #4b5563;
+            margin-bottom: 15px;
+            line-height: 1.5;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .instructions-sidebar .emoji {
+            font-size: 18px;
+            flex-shrink: 0;
         }
 
         /* ================= تنسيق النافذة المنبثقة للصورة ================= */
@@ -164,17 +217,17 @@
         /* ================= باقي تنسيقات الأسئلة ================= */
         .question-row {
             display: flex; align-items: center; justify-content: space-between;
-            background-color: #ffffff; padding: 12px 20px; border-radius: 10px;
+            background-color: #ffffff; padding: 15px 20px; border-radius: 10px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03); border: 1px solid #e5e7eb; width: 100%;
         }
-        .question-info { display: flex; align-items: center; gap: 10px; flex-grow: 1; }
+        .question-info { display: flex; align-items: center; gap: 12px; flex-grow: 1; }
         .play-q-btn {
             background: none; border: none; font-size: 24px; cursor: pointer;
             transition: transform 0.2s ease; outline: none;
         }
         .play-q-btn:hover { transform: scale(1.2); }
         .play-q-btn:active { transform: scale(0.9); }
-        .question-text { font-size: 20px; font-weight: 700; color: #111827; direction: rtl; }
+        .question-text { font-size: 21px; font-weight: 700; color: #111827; direction: rtl; line-height: 1.6; }
 
         .controls-area { display: flex; align-items: center; gap: 15px; }
         .record-btn {
@@ -182,6 +235,7 @@
             border: none; border-radius: 50%; cursor: pointer; transition: all 0.3s;
             display: flex; justify-content: center; align-items: center;
             box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+            flex-shrink: 0;
         }
         .record-btn:hover { background-color: #2563eb; transform: scale(1.05); }
         .record-btn.recording { background-color: #ef4444; animation: pulse 1.5s infinite; }
@@ -195,7 +249,7 @@
         .audio-player { display: none; height: 35px; width: 200px; }
 
         /* ================= زر الإرسال ================= */
-        .submit-container { display: flex; justify-content: center; margin-top: 10px; }
+        .submit-container { display: flex; justify-content: center; margin-top: 15px; }
         .submit-btn {
             background-color: #10b981; color: white; font-size: 20px; font-weight: bold;
             font-family: 'Noto Naskh Arabic', serif; padding: 12px 40px; border: none;
@@ -204,6 +258,12 @@
         }
         .submit-btn:hover { background-color: #059669; transform: translateY(-2px); }
         .submit-btn:disabled { background-color: #9ca3af; cursor: not-allowed; transform: none; box-shadow: none; }
+
+        /* للتجاوب مع الشاشات الصغيرة */
+        @media (max-width: 900px) {
+            .main-layout { flex-direction: column; }
+            .instructions-sidebar { width: 100%; order: -1; } /* تظهر التعليمات أولاً في الجوال */
+        }
     </style>
 </head>
 <body>
@@ -245,73 +305,89 @@
         </div>
     </div>
 
-    <div class="content-area">
+    <div class="main-layout">
         
-        <div class="question-row">
-            <div class="question-info">
-                <button class="play-q-btn" title="استمع للسؤال">🔊</button>
-                <div class="question-text hover-translate">
-                    <span class="text-ar">1- مَا فَائِدَةُ الرِّيَاضَةِ؟</span>
-                    <span class="text-en">1- What is the benefit of sports?</span>
+        <div class="content-area">
+            
+            <div class="question-row">
+                <div class="question-info">
+                    <button class="play-q-btn" title="استمع للسؤال">🔊</button>
+                    <div class="question-text hover-translate">
+                        <span class="text-ar">1- مَتَى أُقِيمَ الْيَوْمُ الرِّيَاضِيُّ فِي مَدْرَسَتِكَ؟</span>
+                        <span class="text-en">1- When was the sports day held at your school?</span>
+                    </div>
+                </div>
+                <div class="controls-area">
+                    <audio id="audio-1" class="audio-player" controls></audio>
+                    <button class="record-btn" data-id="1" title="تسجيل/إيقاف إجابتك">🎙️</button>
                 </div>
             </div>
-            <div class="controls-area">
-                <audio id="audio-1" class="audio-player" controls></audio>
-                <button class="record-btn" data-id="1" title="تسجيل/إيقاف إجابتك">🎙️</button>
+
+            <div class="question-row">
+                <div class="question-info">
+                    <button class="play-q-btn" title="استمع للسؤال">🔊</button>
+                    <div class="question-text hover-translate">
+                        <span class="text-ar">2- صِفِ الْيَوْمَ الرِّيَاضِيَّ فِي مَدْرَسَتِكَ.</span>
+                        <span class="text-en">2- Describe the sports day at your school.</span>
+                    </div>
+                </div>
+                <div class="controls-area">
+                    <audio id="audio-2" class="audio-player" controls></audio>
+                    <button class="record-btn" data-id="2" title="تسجيل/إيقاف إجابتك">🎙️</button>
+                </div>
+            </div>
+
+            <div class="question-row">
+                <div class="question-info">
+                    <button class="play-q-btn" title="استمع للسؤال">🔊</button>
+                    <div class="question-text hover-translate">
+                        <span class="text-ar">3- مَا الْمُسَابَقَاتُ الَّتِي شَارَكْتَ فِيهَا؟ وَهَلْ فُزْتَ أَمْ خَسِرْتَ؟</span>
+                        <span class="text-en">3- What competitions did you participate in? And did you win or lose?</span>
+                    </div>
+                </div>
+                <div class="controls-area">
+                    <audio id="audio-3" class="audio-player" controls></audio>
+                    <button class="record-btn" data-id="3" title="تسجيل/إيقاف إجابتك">🎙️</button>
+                </div>
+            </div>
+
+            <div class="submit-container">
+                <button id="submit-btn" class="submit-btn" disabled>
+                    <span id="submit-text" class="hover-translate">
+                        <span class="text-ar">حفظ وإرسال الإجابات</span>
+                        <span class="text-en">Save and submit answers</span>
+                    </span>
+                    <span>💾</span>
+                </button>
             </div>
         </div>
 
-        <div class="question-row">
-            <div class="question-info">
-                <button class="play-q-btn" title="استمع للسؤال">🔊</button>
-                <div class="question-text hover-translate">
-                    <span class="text-ar">2- مَا فَرِيقُكَ الْمُفَضَّلُ؟ وَلِمَاذَا تُشَجِّعُهُ؟</span>
-                    <span class="text-en">2- What is your favorite team? And why do you support it?</span>
-                </div>
-            </div>
-            <div class="controls-area">
-                <audio id="audio-2" class="audio-player" controls></audio>
-                <button class="record-btn" data-id="2" title="تسجيل/إيقاف إجابتك">🎙️</button>
-            </div>
+        <div class="instructions-sidebar">
+            <h3>How to use:</h3>
+            <ul>
+                <li>
+                    <span class="emoji">🔊</span>
+                    <span>Click to listen to the question in Arabic.</span>
+                </li>
+                <li>
+                    <span class="emoji">🎙️</span>
+                    <span>Click the mic to start recording your answer.</span>
+                </li>
+                <li>
+                    <span class="emoji">⏹️</span>
+                    <span>Click the square to stop recording.</span>
+                </li>
+                <li>
+                    <span class="emoji">✔️</span>
+                    <span>Record answers for all 3 questions to unlock the save button.</span>
+                </li>
+                <li>
+                    <span class="emoji">💾</span>
+                    <span>Click "Save and submit" to download your full audio file.</span>
+                </li>
+            </ul>
         </div>
 
-        <div class="question-row">
-            <div class="question-info">
-                <button class="play-q-btn" title="استمع للسؤال">🔊</button>
-                <div class="question-text hover-translate">
-                    <span class="text-ar">3- مَنْ لَاعِبُكَ الْمُفَضَّلُ؟ وَلِمَاذَا؟</span>
-                    <span class="text-en">3- Who is your favorite player? And why?</span>
-                </div>
-            </div>
-            <div class="controls-area">
-                <audio id="audio-3" class="audio-player" controls></audio>
-                <button class="record-btn" data-id="3" title="تسجيل/إيقاف إجابتك">🎙️</button>
-            </div>
-        </div>
-
-        <div class="question-row">
-            <div class="question-info">
-                <button class="play-q-btn" title="استمع للسؤال">🔊</button>
-                <div class="question-text hover-translate">
-                    <span class="text-ar">4- هَل تُفَضِّلُ مُشَاهَدَةَ الْمَبَارَيَاتِ مَعَ الْأَصْدِقَاءِ أَمِ الْعَائِلَةِ؟</span>
-                    <span class="text-en">4- Do you prefer watching matches with friends or family?</span>
-                </div>
-            </div>
-            <div class="controls-area">
-                <audio id="audio-4" class="audio-player" controls></audio>
-                <button class="record-btn" data-id="4" title="تسجيل/إيقاف إجابتك">🎙️</button>
-            </div>
-        </div>
-
-        <div class="submit-container">
-            <button id="submit-btn" class="submit-btn" disabled>
-                <span id="submit-text" class="hover-translate">
-                    <span class="text-ar">حفظ وإرسال الإجابات</span>
-                    <span class="text-en">Save and submit answers</span>
-                </span>
-                <span>💾</span>
-            </button>
-        </div>
     </div>
 
     <div id="imageModal" class="image-modal">
@@ -371,9 +447,8 @@
         });
 
         /* ================= تسجيل إجابات الطالب ================= */
-        // تحديث القواميس لتشمل 4 أسئلة
-        const audioChunksMap = { 1: [], 2: [], 3: [], 4: [] };
-        const audioBlobsMap = { 1: null, 2: null, 3: null, 4: null };
+        const audioChunksMap = { 1: [], 2: [], 3: [] };
+        const audioBlobsMap = { 1: null, 2: null, 3: null };
         let mediaRecorder;
         let currentRecordingId = null;
 
@@ -382,8 +457,7 @@
         const submitText = document.getElementById('submit-text');
 
         function checkSubmitStatus() {
-            // تفعيل زر الإرسال فقط إذا تم تسجيل الأسئلة الأربعة
-            if (audioBlobsMap[1] && audioBlobsMap[2] && audioBlobsMap[3] && audioBlobsMap[4]) {
+            if (audioBlobsMap[1] && audioBlobsMap[2] && audioBlobsMap[3]) {
                 submitBtn.disabled = false;
             } else {
                 submitBtn.disabled = true;
@@ -395,7 +469,6 @@
                 const qId = btn.getAttribute('data-id');
                 const audioPlayer = document.getElementById(`audio-${qId}`);
 
-                // إيقاف القراءة الآلية تماماً بمجرد الضغط على زر التسجيل
                 if ('speechSynthesis' in window) {
                     window.speechSynthesis.cancel();
                 }
@@ -409,7 +482,7 @@
                 }
 
                 if (currentRecordingId !== null) {
-                    alert("الرجاء إيقاف التسجيل الحالي أولاً.");
+                    alert("Please stop the current recording first. | الرجاء إيقاف التسجيل الحالي أولاً.");
                     return;
                 }
 
@@ -440,7 +513,7 @@
                     audioPlayer.style.display = 'none'; 
                     
                 } catch (err) {
-                    alert("لم يتم العثور على ميكروفون أو لم يتم إعطاء الصلاحية.");
+                    alert("Microphone not found or permission denied. | لم يتم العثور على ميكروفون أو لم يتم إعطاء الصلاحية.");
                 }
             });
         });
@@ -513,7 +586,6 @@
             if (audioBlobsMap[1]) blobsToMerge.push(audioBlobsMap[1]);
             if (audioBlobsMap[2]) blobsToMerge.push(audioBlobsMap[2]);
             if (audioBlobsMap[3]) blobsToMerge.push(audioBlobsMap[3]);
-            if (audioBlobsMap[4]) blobsToMerge.push(audioBlobsMap[4]); // إضافة السؤال الرابع للدمج
 
             if (blobsToMerge.length === 0) return;
 
@@ -525,7 +597,6 @@
                 a.style.display = 'none';
                 a.href = url;
                 
-                // تغيير اسم الملف ليتناسب مع درس الرياضة
                 a.download = `${studentName}_Speaking_Activity_Sports_Lesson.wav`; 
                 
                 document.body.appendChild(a);
@@ -541,7 +612,7 @@
 
             } catch (error) {
                 console.error("Error merging audio:", error);
-                alert("حدث خطأ أثناء دمج الملفات.");
+                alert("An error occurred while merging files. | حدث خطأ أثناء دمج الملفات.");
                 submitBtn.disabled = false;
                 
                 submitText.querySelector('.text-ar').innerText = "حفظ وإرسال الإجابات";

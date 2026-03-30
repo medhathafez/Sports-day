@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
-    <title>Reading Activity - My Favorite Player</title>
+    <title>Reading Activity - Sports Day</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Calibri', 'Arial', sans-serif;
+            font-family: 'Simplified Arabic', 'Calibri', 'Arial', sans-serif;
         }
 
         body {
@@ -68,7 +68,7 @@
         }
 
         .instructions-text {
-            font-size: 11px;
+            font-size: 14px;
             color: #475569;
             line-height: 1.5;
             text-align: left;
@@ -76,6 +76,7 @@
             background: #e2e8f0;
             padding: 8px;
             border-radius: 8px;
+            font-family: 'Calibri', 'Arial', sans-serif;
         }
 
         .instructions-bottom {
@@ -103,7 +104,8 @@
             font-weight: bold;
             cursor: pointer;
             transition: 0.2s;
-            font-size: 0.8rem;
+            font-size: 0.9rem;
+            font-family: 'Calibri', 'Arial', sans-serif;
         }
         .speed-btn.active { background: white; color: #0f172a; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
 
@@ -130,6 +132,7 @@
             align-items: center;
             gap: 8px;
             letter-spacing: 0.5px;
+            font-family: 'Calibri', 'Arial', sans-serif;
         }
 
         .tooltip {
@@ -149,6 +152,7 @@
             pointer-events: none;
             z-index: 20;
             font-weight: normal;
+            font-family: 'Calibri', 'Arial', sans-serif;
         }
         .tooltip::after {
             content: ''; position: absolute; top: 100%; left: 50%;
@@ -196,7 +200,7 @@
 
         .main-title {
             position: relative;
-            font-size: clamp(28px, 3.5vw, 40px);
+            font-size: clamp(28px, 3.5vw, 40px); /* تم تصغير الخط هنا بشكل متناسب */
             color: #0f172a;
             margin-bottom: 2vh;
             border-bottom: 2px solid #cbd5e1;
@@ -214,9 +218,9 @@
             position: absolute; bottom: 100%; left: 50%;
             transform: translateX(-50%) translateY(5px);
             background: #0f172a; color: #fff; padding: 4px 10px;
-            border-radius: 6px; font-size: 18px; white-space: nowrap;
+            border-radius: 6px; font-size: 16px; white-space: nowrap;
             opacity: 0; visibility: hidden; transition: 0.2s;
-            pointer-events: none; font-family: Arial, sans-serif; direction: ltr; font-weight: normal;
+            pointer-events: none; font-family: 'Calibri', 'Arial', sans-serif; direction: ltr; font-weight: normal;
         }
         .main-title:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-2px); }
 
@@ -237,7 +241,7 @@
             cursor: pointer;
             padding: 0 2px;
             border-radius: 4px;
-            font-size: 30px; 
+            font-size: clamp(24px, 3vw, 34px); /* تم تصغير الخط هنا بشكل متناسب */
             font-weight: bold;
             transition: background-color 0.2s, transform 0.2s;
         }
@@ -255,9 +259,9 @@
             position: absolute; bottom: 100%; left: 50%;
             transform: translateX(-50%) translateY(5px);
             background: #0f172a; color: #fff; padding: 4px 8px;
-            border-radius: 6px; font-size: 16px; white-space: nowrap;
+            border-radius: 6px; font-size: 15px; white-space: nowrap;
             opacity: 0; visibility: hidden; transition: 0.2s;
-            pointer-events: none; font-family: Arial, sans-serif; font-weight: normal; direction: ltr; z-index: 10;
+            pointer-events: none; font-family: 'Calibri', 'Arial', sans-serif; font-weight: normal; direction: ltr; z-index: 10;
         }
         .word:hover::after { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-2px); }
 
@@ -318,7 +322,7 @@
         </aside>
 
         <main class="text-panel">
-            <h1 class="main-title" data-en="My Favorite Player" onclick="speakTitle()" title="انقر للاستماع للعنوان">لاعِبِي المُفَضَّل</h1>
+            <h1 class="main-title" data-en="Sports Day" onclick="speakTitle()" title="انقر للاستماع للعنوان">الْيَوْمُ الرِّيَاضِيُّ</h1>
             <div id="reading-text-container" class="reading-content">
                 </div>
         </main>
@@ -327,74 +331,76 @@
     <script>
         // --- إعداد بيانات النص مع الألوان الجديدة ---
         const textData = [
-            {ar: "أَوَدُّ", en: "I would like", color: "#16a34a"},
-            {ar: "أَنْ", en: "to", color: "#16a34a"},
-            {ar: "أُخْبِرَكُمْ", en: "tell you", color: "#16a34a"},
+            {ar: "جَدِيرٌ", en: "It is worth", color: "#16a34a"},
+            {ar: "بِالذِّكْرِ", en: "mentioning", color: "#16a34a"},
             {ar: "أَنَّ", en: "that", color: "#16a34a"},
-            {ar: "الرِّيَاضَةَ", en: "sports", color: "#333"},
-            {ar: "تَجْعَلُنِي", en: "makes me", color: "#333"},
-            {ar: "أَشْعُرُ", en: "feel", color: "#333"},
-            {ar: "بِالْمُتْعَةِ،", en: "enjoyment,", color: "#333"},
-            {ar: "وَذَلِكَ", en: "and that is", color: "#333"},
-            {ar: "عِنْدَمَا", en: "when", color: "#333"},
-            {ar: "أُشَاهِدُ", en: "I watch", color: "#333"},
-            {ar: "الدَّوْرِيَّ", en: "the league", color: "#333"},
-            {ar: "الإِنْجِلِيزِيَّ،", en: "English,", color: "#333"},
-            {ar: "وَخَاصَةً", en: "especially", color: "#333"},
-            {ar: "مُبَارَيَاتِ", en: "matches of", color: "#333"},
-            {ar: "نَادِي", en: "club", color: "#333"},
-            {ar: "لِيفِرْبُولَ.", en: "Liverpool.", color: "#333"},
+            {ar: "الشَّهْرَ", en: "last", color: "#333"},
+            {ar: "المَاضِي", en: "month", color: "#333"},
+            {ar: "أَقَامَتْ", en: "held", color: "#333"},
+            {ar: "مَدْرَسَةُ", en: "school", color: "#333"},
+            {ar: "كُلِّيَّةِ", en: "College", color: "#333"},
+            {ar: "جُمَيْرَا", en: "Jumeirah", color: "#333"},
+            {ar: "الْيَوْمَ", en: "the day", color: "#333"},
+            {ar: "الرِّيَاضِيَّ", en: "sports", color: "#333"},
+            {ar: "فِي", en: "in", color: "#333"},
+            {ar: "الْمَدِينَةِ", en: "city", color: "#333"},
+            {ar: "الرِّيَاضِيَّةِ", en: "Sports", color: "#333"},
+            {ar: "فِي", en: "in", color: "#333"},
+            {ar: "دُبَي،", en: "Dubai,", color: "#333"},
+            {ar: "وكَانَ", en: "and it was", color: "#333"},
+            {ar: "يَوْمًا", en: "a day", color: "#333"},
+            {ar: "رَائِعًا", en: "wonderful", color: "#333"},
+            {ar: "وَمُمْتِعًا", en: "and enjoyable", color: "#333"},
+            {ar: "لِلْغَايَةِ.", en: "very.", color: "#333"},
             {ar: "<br>", en: "", color: ""},
-            {ar: "أُشَجِّعُ", en: "I support", color: "#333"},
-            {ar: "فَرِيقَ", en: "team", color: "#333"},
-            {ar: "لِيفِرْبُولَ", en: "Liverpool", color: "#333"},
-            {ar: "لأَنَّهُ", en: "because it is", color: "#dc2626"},
-            {ar: "فَرِيقٌ", en: "a team", color: "#333"},
-            {ar: "قَوِيٌّ", en: "strong", color: "#333"},
-            {ar: "وَ", en: "and", color: "#333"},
-            {ar: "لَهُ", en: "has", color: "#333"},
-            {ar: "تَارِيخٌ", en: "history", color: "#333"},
-            {ar: "كَبِيرٌ", en: "great", color: "#333"},
+            {ar: "وَمِنَ", en: "And it is", color: "#16a34a"},
+            {ar: "الْمُدْهِشِ", en: "amazing", color: "#16a34a"},
+            {ar: "أَنَّنِي", en: "that I", color: "#16a34a"},
+            {ar: "شَارَكْتُ", en: "participated", color: "#0ea5e9"},
+            {ar: "فِي", en: "in", color: "#0ea5e9"},
+            {ar: "مُسَابَقَةِ", en: "competition", color: "#333"},
+            {ar: "الْجَرْي،", en: "running,", color: "#333"},
+            {ar: "وَفُزْتُ", en: "and won", color: "#0ea5e9"},
+            {ar: "بِالْمَرْكَزِ", en: "place", color: "#333"},
+            {ar: "الْأَوَّلِ،", en: "first,", color: "#333"},
+            {ar: "كَمَا", en: "as", color: "#dc2626"},
+            {ar: "أَنَّنِي", en: "I", color: "#dc2626"},
+            {ar: "حَصَلْتُ", en: "got", color: "#333"},
+            {ar: "عَلَى", en: "on", color: "#333"},
+            {ar: "الْمِيدَالِيَّةِ", en: "medal", color: "#333"},
+            {ar: "الذَّهَبِيَّةِ،", en: "gold,", color: "#333"},
+            {ar: "لَكِنَّ", en: "but", color: "#dc2626"},
+            {ar: "لِسُوءِ", en: "unfortunately", color: "#0284c7"},
+            {ar: "الْحَظِّ", en: "(luck)", color: "#0284c7"},
+            {ar: "خَسِرَ", en: "lost", color: "#333"},
+            {ar: "صَدِيقِي", en: "my friend", color: "#333"},
             {ar: "فِي", en: "in", color: "#333"},
-            {ar: "البُطُولَاتِ.", en: "championships.", color: "#333"},
-            {ar: "<br>", en: "", color: ""},
-            {ar: "أُضِيفُ", en: "I add", color: "#16a34a"},
-            {ar: "أَنِّي", en: "that I", color: "#16a34a"},
-            {ar: "أُشَجِّعُ", en: "support", color: "#333"},
-            {ar: "أَشْهَرَ", en: "the most famous", color: "#333"},
-            {ar: "لَاعِبٍ", en: "player", color: "#333"},
-            {ar: "فِي", en: "in", color: "#333"},
-            {ar: "إِنْجِلْتِرَا", en: "England", color: "#333"},
-            {ar: "\"مُحَمَّدٌ", en: "\"Mohamed", color: "#333"},
-            {ar: "صَلَاحٌ\"،", en: "Salah\",", color: "#333"},
-            {ar: "لأَنَّهُ", en: "because he is", color: "#dc2626"},
-            {ar: "لَاعِبٌ", en: "a player", color: "#333"},
-            {ar: "نَشِيطٌ", en: "active", color: "#333"},
-            {ar: "وَ", en: "and", color: "#333"},
-            {ar: "مَوْهُوبٌ،", en: "talented,", color: "#333"},
-            {ar: "كَما", en: "as well as", color: "#dc2626"},
-            {ar: "أَحْرَزَ", en: "he scored", color: "#333"},
-            {ar: "الكَثِيرَ", en: "a lot", color: "#333"},
-            {ar: "مِنَ", en: "of", color: "#333"},
-            {ar: "الأَهْدَافِ", en: "goals", color: "#333"},
-            {ar: "فِي", en: "in", color: "#333"},
-            {ar: "مُبارَياته.", en: "his matches.", color: "#333"},
+            {ar: "الْمُسَابَقَةِ", en: "the competition", color: "#333"},
+            {ar: "وَلَمْ", en: "and did not", color: "#333"},
+            {ar: "يَحْصُلْ", en: "get", color: "#333"},
+            {ar: "عَلَى", en: "on", color: "#333"},
+            {ar: "أَيِّ", en: "any", color: "#333"},
+            {ar: "مِيدَالِيَّةٍ؛", en: "medal;", color: "#333"},
+            {ar: "لِأَنَّهُ", en: "because he", color: "#dc2626"},
+            {ar: "لَمْ", en: "did not", color: "#333"},
+            {ar: "يَتَدَرَّبْ", en: "train", color: "#333"},
+            {ar: "جَيِّدًا.", en: "well.", color: "#333"},
+            {ar: "أَرْجُو", en: "I hope", color: "#333"},
+            {ar: "أَنْ", en: "to", color: "#333"},
+            {ar: "أُشَارِكَ", en: "participate", color: "#333"},
+            {ar: "مَرَّةً", en: "time", color: "#333"},
+            {ar: "أُخْرَى", en: "another", color: "#333"},
+            {ar: "العَامَ", en: "year", color: "#333"},
+            {ar: "القَادِمَ.", en: "next.", color: "#333"},
             {ar: "<br>", en: "", color: ""},
             {ar: "فِي", en: "In", color: "#16a34a"},
             {ar: "رَأْيِي،", en: "my opinion,", color: "#16a34a"},
-            {ar: "اللَّاعِبُ", en: "the player", color: "#333"},
-            {ar: "\"مُحَمَّدٌ", en: "\"Mohamed", color: "#333"},
-            {ar: "صَلَاحٌ\"", en: "Salah\"", color: "#333"},
-            {ar: "أَسْرَعُ", en: "the fastest", color: "#333"},
-            {ar: "لاعٍبٍ", en: "player", color: "#333"},
-            {ar: "فِي", en: "in", color: "#333"},
-            {ar: "العَالَم،", en: "the world,", color: "#333"},
-            {ar: "وَأَرْجُو", en: "and I hope", color: "#333"},
-            {ar: "أَنْ", en: "to", color: "#333"},
-            {ar: "أُصْبِحَ", en: "become", color: "#333"},
-            {ar: "مِثْلَهُ", en: "like him", color: "#333"},
-            {ar: "يَوْمًا", en: "one", color: "#333"},
-            {ar: "مَا.", en: "day.", color: "#333"}
+            {ar: "الْيَوْمُ", en: "the day", color: "#333"},
+            {ar: "الرِّيَاضِيُّ", en: "sports", color: "#333"},
+            {ar: "أَمْتَعُ", en: "more enjoyable", color: "#333"},
+            {ar: "مِنَ", en: "than", color: "#333"},
+            {ar: "الْيَوْمِ", en: "the day", color: "#333"},
+            {ar: "الدِّرَاسِيِّ.", en: "school.", color: "#333"}
         ];
 
         const container = document.getElementById('reading-text-container');
@@ -411,7 +417,7 @@
                 currentIndex += item.ar.length + 1; 
                 speakTextArray.push(item.ar);
                 
-                htmlContent += `<span id="word-${index}" class="word" data-en="${item.en}" style="color: ${item.color};" onclick="speakWord('${item.ar.replace(/[،.!]/g, '')}')">${item.ar}</span>`;
+                htmlContent += `<span id="word-${index}" class="word" data-en="${item.en}" style="color: ${item.color};" onclick="speakWord('${item.ar.replace(/[،.!؛]/g, '')}')">${item.ar}</span>`;
             }
         });
         
@@ -450,7 +456,7 @@
             resetListenButton();
             
             // إضافة التشكيل لضمان نطق سليم للعنوان
-            const utterance = new SpeechSynthesisUtterance("لَاعِبِي المُفَضَّل");
+            const utterance = new SpeechSynthesisUtterance("الْيَوْمُ الرِّيَاضِيُّ");
             utterance.lang = 'ar-SA';
             utterance.rate = 0.5; // قراءة بطيئة كما طُلب
             
