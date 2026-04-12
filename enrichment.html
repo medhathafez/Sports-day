@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>أَنْشِطَةٌ إِثْرَائِيَّةٌ - الصَّفُّ السَّابِعُ</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Simplified Arabic', sans-serif, Arial;
+            background-color: #e0f7fa; color: #004d40;
+            height: 100vh; /* تحديد الارتفاع بحجم الشاشة بالضبط */
+            overflow: hidden; /* منع التمرير نهائيا */
+        }
+        #floating-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        .floating-icon {
+            position: absolute; font-size: 2.5rem; opacity: 0.25;
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(15deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        .page {
+            display: flex; width: 100%; max-width: 900px; margin: 0 auto;
+            padding: 10px 20px; text-align: center; box-sizing: border-box;
+            height: 100vh; flex-direction: column; justify-content: center;
+            position: relative; z-index: 1;
+        }
+        .translatable { display: inline-block; transition: color 0.3s; cursor: pointer; }
+        .translatable:hover, .translatable:active { color: #00796b; }
+        .top-title { font-size: 2.5rem; color: #00695c; margin-bottom: 5px; font-weight: bold; }
+        .main-title { font-size: 3.5rem; color: #004d40; margin: 0; font-weight: bold; }
+        .sub-title { font-size: 2rem; color: #00796b; margin-top: 5px; margin-bottom: 20px; }
+        .input-row {
+            display: flex; flex-direction: row; align-items: center; justify-content: center;
+            flex-wrap: wrap; gap: 10px; margin-bottom: 20px; background: rgba(255, 255, 255, 0.85);
+            padding: 10px 15px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .input-label { font-size: 1.8rem; margin: 0; font-weight: bold; }
+        .student-input {
+            font-family: 'Simplified Arabic', sans-serif, Arial; font-size: 1.4rem;
+            padding: 8px 12px; border: 2px solid #80cbc4; border-radius: 10px;
+            width: 220px; text-align: center; outline: none; background-color: white;
+        }
+        .btn-start {
+            font-family: 'Simplified Arabic', sans-serif, Arial; font-size: 1.5rem;
+            padding: 8px 35px; background-color: #00897b; color: white; border: none;
+            border-radius: 8px; cursor: pointer; transition: background 0.3s; font-weight: bold;
+        }
+        .btn-start:hover { background-color: #00695c; }
+        
+        /* توافق الشاشات الصغيرة (الهواتف) */
+        @media (max-width: 600px) {
+            .top-title { font-size: 1.8rem; }
+            .main-title { font-size: 2.5rem; }
+            .sub-title { font-size: 1.5rem; margin-bottom: 15px; }
+            .input-label { font-size: 1.4rem; }
+            .student-input { font-size: 1.2rem; width: 180px; padding: 6px 10px; }
+            .btn-start { font-size: 1.2rem; padding: 8px 25px; }
+            .input-row { gap: 5px; margin-bottom: 15px; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="floating-bg"></div>
+    <div class="page">
+        <div class="top-title translatable" data-ar="أَنْشِطَةٌ إِثْرَائِيَّةٌ" data-en="Enrichment Activities">أَنْشِطَةٌ إِثْرَائِيَّةٌ</div>
+        <h1 class="main-title translatable" data-ar="الرِّيَاضَةُ" data-en="Sports">الرِّيَاضَةُ</h1>
+        <h2 class="sub-title translatable" data-ar="الصَّفُّ السَّابِعُ" data-en="Seventh Grade">الصَّفُّ السَّابِعُ</h2>
+        
+        <div class="input-row">
+            <label for="studentName" class="input-label translatable" data-ar="اسْمُ الطَّالِبِ:" data-en="Student Name:">اسْمُ الطَّالِبِ:</label>
+            <input type="text" id="studentName" class="student-input" placeholder="Your name" onkeypress="checkEnter(event)">
+        </div>
+        <div>
+            <button class="btn-start translatable" data-ar="مُتَابَعَة" data-en="Continue" onclick="goToPage2()">مُتَابَعَة</button>
+        </div>
+    </div>
+
+    <script>
+        var bg = document.getElementById('floating-bg');
+        // تم تغيير الأيقونات لتتناسب مع موضوع "الرياضة"
+        var icons = ['⚽', '🏀', '🏈', '⚾', '🎾', '🏐', '🏉', '🎱', '🏓', '🏸', '🥊', '🥋'];
+        for(var i = 0; i < 20; i++) {
+            var span = document.createElement('span');
+            span.innerText = icons[Math.floor(Math.random() * icons.length)];
+            span.className = 'floating-icon';
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.top = Math.random() * 100 + 'vh';
+            span.style.animationDelay = (Math.random() * 5) + 's';
+            bg.appendChild(span);
+        }
+
+        var translatableElements = document.querySelectorAll('.translatable');
+        for(var j = 0; j < translatableElements.length; j++) {
+            var el = translatableElements[j];
+            el.onmouseenter = function() { this.innerHTML = this.getAttribute('data-en'); };
+            el.onmouseleave = function() { this.innerHTML = this.getAttribute('data-ar'); };
+            el.ontouchstart = function() { this.innerHTML = this.getAttribute('data-en'); };
+            el.ontouchend = function() { this.innerHTML = this.getAttribute('data-ar'); };
+        }
+
+        function goToPage2() {
+            var studentNameInput = document.getElementById("studentName").value;
+            if (studentNameInput.trim() === "") {
+                alert("يُرْجَى كِتَابَةُ اسْمِكَ أَوَّلاً.");
+                return;
+            }
+            sessionStorage.setItem("studentName", studentNameInput);
+            window.location.href = "cards.html";
+        }
+
+        function checkEnter(event) {
+            if (event.keyCode === 13 || event.which === 13) goToPage2();
+        }
+    </script>
+</body>
+</html>

@@ -3,89 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>أنا أتحدث</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <title>أَنَا أَتَحَدَّثُ</title>
     
     <style>
         /* ================= التنسيقات العامة ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Noto Naskh Arabic', serif;
+            font-family: 'Simplified Arabic', Arial, sans-serif;
             background-color: #f9fafb;
             min-height: 100vh; 
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
         }
-
-        /* ================= شاشة الدخول (Welcome Screen) ================= */
-        .welcome-screen {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 2000;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            direction: ltr; /* اللغة الإنجليزية */
-        }
-
-        .welcome-box {
-            background: white;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            text-align: center;
-            max-width: 400px;
-            width: 90%;
-            font-family: sans-serif;
-        }
-
-        .welcome-box h2 {
-            color: #1f2937;
-            margin-bottom: 10px;
-            font-size: 24px;
-        }
-
-        .welcome-box p {
-            color: #6b7280;
-            margin-bottom: 25px;
-            font-size: 15px;
-        }
-
-        .welcome-box input {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 16px;
-            margin-bottom: 20px;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-
-        .welcome-box input:focus {
-            border-color: #3b82f6;
-        }
-
-        .start-btn {
-            background-color: #3b82f6;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            transition: all 0.3s;
-        }
-
-        .start-btn:hover { background-color: #2563eb; }
-        .start-btn:disabled { background-color: #9ca3af; cursor: not-allowed; }
 
         /* ================= الترجمة عند التمرير ================= */
         .hover-translate { cursor: pointer; }
@@ -114,7 +45,7 @@
             display: flex; justify-content: center;
         }
         .criteria-text {
-            font-family: 'Amiri', serif; font-size: 14px; color: #d97706; 
+            font-family: 'Simplified Arabic', Arial, sans-serif; font-size: 16px; color: #d97706; font-weight: bold;
             text-decoration: none; transition: all 0.3s ease;
             text-shadow: 0 0 3px #fcd34d, 0 0 6px #fcd34d, 0 0 10px #fbbf24;
             display: inline-block;
@@ -125,7 +56,7 @@
         }
 
         .goal-box {
-            background-color: #16a34a; color: #ffffff; font-size: 15px; font-weight: bold;
+            background-color: #16a34a; color: #ffffff; font-size: 18px; font-weight: bold;
             padding: 8px 20px; border-radius: 8px; text-align: center; cursor: pointer;
             display: flex; justify-content: center; align-items: center;
             min-width: 420px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);
@@ -135,13 +66,13 @@
         .goal-box:hover .goal-ar { display: none; }
         .goal-box:hover .goal-en { display: block; }
 
-        .main-text { font-size: 26px; font-weight: 900; color: #1f2937; }
-        .main-icon { font-size: 26px; }
+        .main-text { font-size: 30px; font-weight: bold; color: #1f2937; }
+        .main-icon { font-size: 30px; }
 
-        /* ================= التصميم الشبكي (المحتوى + الشريط الجانبي الأيسر) ================= */
+        /* ================= التصميم الشبكي ================= */
         .main-layout {
             display: flex;
-            flex-direction: row; /* العناصر تترتب من اليمين لليسار بسبب dir=rtl */
+            flex-direction: row;
             gap: 25px;
             max-width: 1200px;
             width: 100%;
@@ -162,7 +93,7 @@
             padding: 25px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.03);
             border: 1px solid #e5e7eb;
-            direction: ltr; /* اتجاه النص من اليسار لليمين */
+            direction: ltr;
             text-align: left;
             height: fit-content;
             font-family: sans-serif;
@@ -197,7 +128,7 @@
             flex-shrink: 0;
         }
 
-        /* ================= تنسيق النافذة المنبثقة للصورة ================= */
+        /* ================= النافذة المنبثقة للصورة ================= */
         .image-modal {
             display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%;
             background-color: rgba(0,0,0,0.85); justify-content: center; align-items: center; flex-direction: column;
@@ -214,7 +145,7 @@
 
         @keyframes zoomIn { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
 
-        /* ================= باقي تنسيقات الأسئلة ================= */
+        /* ================= الأسئلة ================= */
         .question-row {
             display: flex; align-items: center; justify-content: space-between;
             background-color: #ffffff; padding: 15px 20px; border-radius: 10px;
@@ -227,7 +158,7 @@
         }
         .play-q-btn:hover { transform: scale(1.2); }
         .play-q-btn:active { transform: scale(0.9); }
-        .question-text { font-size: 21px; font-weight: 700; color: #111827; direction: rtl; line-height: 1.6; }
+        .question-text { font-size: 24px; font-weight: bold; color: #111827; direction: rtl; line-height: 1.6; }
 
         .controls-area { display: flex; align-items: center; gap: 15px; }
         .record-btn {
@@ -251,8 +182,8 @@
         /* ================= زر الإرسال ================= */
         .submit-container { display: flex; justify-content: center; margin-top: 15px; }
         .submit-btn {
-            background-color: #10b981; color: white; font-size: 20px; font-weight: bold;
-            font-family: 'Noto Naskh Arabic', serif; padding: 12px 40px; border: none;
+            background-color: #10b981; color: white; font-size: 24px; font-weight: bold;
+            font-family: 'Simplified Arabic', Arial, sans-serif; padding: 12px 40px; border: none;
             border-radius: 50px; cursor: pointer; box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
             transition: all 0.3s; display: flex; align-items: center; gap: 10px;
         }
@@ -262,32 +193,25 @@
         /* للتجاوب مع الشاشات الصغيرة */
         @media (max-width: 900px) {
             .main-layout { flex-direction: column; }
-            .instructions-sidebar { width: 100%; order: -1; } /* تظهر التعليمات أولاً في الجوال */
+            .instructions-sidebar { width: 100%; order: -1; }
+            .goal-box { min-width: 100%; font-size: 16px; }
+            .question-text { font-size: 20px; }
         }
     </style>
 </head>
 <body>
 
-    <div id="welcome-screen" class="welcome-screen">
-        <div class="welcome-box">
-            <h2>Speaking Activity</h2>
-            <p>Please enter your name to start the lesson</p>
-            <input type="text" id="student-name-input" placeholder="Your Full Name" autocomplete="off">
-            <button id="start-activity-btn" class="start-btn" disabled>Start</button>
-        </div>
-    </div>
-
     <div class="top-bar">
         <div class="top-right-group">
             <img src="lo.png" alt="LO" class="logo-img">
             <div class="goal-box">
-                <span class="goal-ar">الهَدَفُ: أَنْ يَتَحَدَّثَ بِشَكْلٍ مُتَرَابِطٍ فِي حِوَارٍ بِاسْتِخْدَامِ التَّرَاكِيبِ الجَدِيدَةِ.</span>
+                <span class="goal-ar">الْهَدَفُ: أَنْ يَتَحَدَّثَ بِشَكْلٍ مُتَرَابِطٍ فِي حِوَارٍ بِاسْتِخْدَامِ التَّرَاكِيبِ الْجَدِيدَةِ.</span>
                 <span class="goal-en">Objective: To speak coherently in a dialogue using the new structures.</span>
             </div>
         </div>
         <div class="top-left-group">
             <span class="main-text hover-translate">
-                <span class="text-ar">أَنَا أَتَحَدَّثُ</span>
+                <span class="text-ar">أَنَا أَتَحَدَّثُ</span>
                 <span class="text-en">I am speaking</span>
             </span>
             <span class="main-icon">🗣️</span>
@@ -296,7 +220,7 @@
                 <img src="tat.png" alt="TAT" class="logo-img">
                 <div class="criteria-container">
                     <span class="criteria-text hover-translate" id="openCriteriaBtn">
-                        <span class="text-ar">(مَعَايِيرُ التَّقْيِيمِ)</span>
+                        <span class="text-ar">(مَعَايِيرُ التَّقْيِيمِ)</span>
                         <span class="text-en">(Evaluation Criteria)</span>
                     </span>
                 </div>
@@ -311,50 +235,50 @@
             
             <div class="question-row">
                 <div class="question-info">
-                    <button class="play-q-btn" title="استمع للسؤال">🔊</button>
+                    <button class="play-q-btn" title="اسْتَمِعْ لِلسُّؤَالِ">🔊</button>
                     <div class="question-text hover-translate">
-                        <span class="text-ar">1- مَتَى أُقِيمَ الْيَوْمُ الرِّيَاضِيُّ فِي مَدْرَسَتِكَ؟</span>
+                        <span class="text-ar">١- مَتَى أُقِيمَ الْيَوْمُ الرِّيَاضِيُّ فِي مَدْرَسَتِكَ؟</span>
                         <span class="text-en">1- When was the sports day held at your school?</span>
                     </div>
                 </div>
                 <div class="controls-area">
                     <audio id="audio-1" class="audio-player" controls></audio>
-                    <button class="record-btn" data-id="1" title="تسجيل/إيقاف إجابتك">🎙️</button>
+                    <button class="record-btn" data-id="1" title="تَسْجِيلُ/إِيقَافُ إِجَابَتِكَ">🎙️</button>
                 </div>
             </div>
 
             <div class="question-row">
                 <div class="question-info">
-                    <button class="play-q-btn" title="استمع للسؤال">🔊</button>
+                    <button class="play-q-btn" title="اسْتَمِعْ لِلسُّؤَالِ">🔊</button>
                     <div class="question-text hover-translate">
-                        <span class="text-ar">2- صِفِ الْيَوْمَ الرِّيَاضِيَّ فِي مَدْرَسَتِكَ.</span>
+                        <span class="text-ar">٢- صِفِ الْيَوْمَ الرِّيَاضِيَّ فِي مَدْرَسَتِكَ.</span>
                         <span class="text-en">2- Describe the sports day at your school.</span>
                     </div>
                 </div>
                 <div class="controls-area">
                     <audio id="audio-2" class="audio-player" controls></audio>
-                    <button class="record-btn" data-id="2" title="تسجيل/إيقاف إجابتك">🎙️</button>
+                    <button class="record-btn" data-id="2" title="تَسْجِيلُ/إِيقَافُ إِجَابَتِكَ">🎙️</button>
                 </div>
             </div>
 
             <div class="question-row">
                 <div class="question-info">
-                    <button class="play-q-btn" title="استمع للسؤال">🔊</button>
+                    <button class="play-q-btn" title="اسْتَمِعْ لِلسُّؤَالِ">🔊</button>
                     <div class="question-text hover-translate">
-                        <span class="text-ar">3- مَا الْمُسَابَقَاتُ الَّتِي شَارَكْتَ فِيهَا؟ وَهَلْ فُزْتَ أَمْ خَسِرْتَ؟</span>
+                        <span class="text-ar">٣- مَا الْمُسَابَقَاتُ الَّتِي شَارَكْتَ فِيهَا؟ وَهَلْ فُزْتَ أَمْ خَسِرْتَ؟</span>
                         <span class="text-en">3- What competitions did you participate in? And did you win or lose?</span>
                     </div>
                 </div>
                 <div class="controls-area">
                     <audio id="audio-3" class="audio-player" controls></audio>
-                    <button class="record-btn" data-id="3" title="تسجيل/إيقاف إجابتك">🎙️</button>
+                    <button class="record-btn" data-id="3" title="تَسْجِيلُ/إِيقَافُ إِجَابَتِكَ">🎙️</button>
                 </div>
             </div>
 
             <div class="submit-container">
                 <button id="submit-btn" class="submit-btn" disabled>
                     <span id="submit-text" class="hover-translate">
-                        <span class="text-ar">حفظ وإرسال الإجابات</span>
+                        <span class="text-ar">حِفْظُ وَإِرْسَالُ الْإِجَابَاتِ</span>
                         <span class="text-en">Save and submit answers</span>
                     </span>
                     <span>💾</span>
@@ -392,29 +316,10 @@
 
     <div id="imageModal" class="image-modal">
         <span class="close-modal-btn" id="closeModalBtn">&times;</span>
-        <img src="ssc.png" alt="معايير التقييم" class="modal-content-img">
+        <img src="ssc.png" alt="مَعَايِيرُ التَّقْيِيمِ" class="modal-content-img">
     </div>
 
     <script>
-        /* ================= شاشة الدخول ================= */
-        let studentName = "Student";
-        const welcomeScreen = document.getElementById('welcome-screen');
-        const nameInput = document.getElementById('student-name-input');
-        const startBtn = document.getElementById('start-activity-btn');
-
-        nameInput.addEventListener('input', () => {
-            if (nameInput.value.trim().length > 0) {
-                startBtn.disabled = false;
-            } else {
-                startBtn.disabled = true;
-            }
-        });
-
-        startBtn.addEventListener('click', () => {
-            studentName = nameInput.value.trim().replace(/\s+/g, '_'); 
-            welcomeScreen.style.display = 'none';
-        });
-
         /* ================= فتح وإغلاق نافذة المعايير ================= */
         const openCriteriaBtn = document.getElementById('openCriteriaBtn');
         const imageModal = document.getElementById('imageModal');
@@ -426,11 +331,11 @@
             if (event.target === imageModal) { imageModal.style.display = 'none'; }
         });
 
-        /* ================= القراءة الآلية (Text-to-Speech) ================= */
+        /* ================= القراءة الآلية ================= */
         function playTTS(text) {
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel(); 
-                let cleanText = text.replace(/^[0-9-]+\s*/, ''); 
+                let cleanText = text.replace(/^[0-9-١-٩]+\s*/, ''); 
                 let msg = new SpeechSynthesisUtterance(cleanText);
                 msg.lang = 'ar-SA';
                 msg.rate = 0.8; 
@@ -482,7 +387,7 @@
                 }
 
                 if (currentRecordingId !== null) {
-                    alert("Please stop the current recording first. | الرجاء إيقاف التسجيل الحالي أولاً.");
+                    alert("Please stop the current recording first. | الرَّجَاءُ إِيقَافُ التَّسْجِيلِ الْحَالِيِّ أَوَّلاً.");
                     return;
                 }
 
@@ -513,7 +418,7 @@
                     audioPlayer.style.display = 'none'; 
                     
                 } catch (err) {
-                    alert("Microphone not found or permission denied. | لم يتم العثور على ميكروفون أو لم يتم إعطاء الصلاحية.");
+                    alert("Microphone not found or permission denied. | لَمْ يَتِمَّ الْعُثُورُ عَلَى مِيكْرُوفُون أَوْ لَمْ يَتِمَّ إِعْطَاءُ الصَّلَاحِيَّةِ.");
                 }
             });
         });
@@ -579,7 +484,7 @@
         submitBtn.addEventListener('click', async () => {
             submitBtn.disabled = true;
             
-            submitText.querySelector('.text-ar').innerText = "جاري الدمج والتحميل... ⏳";
+            submitText.querySelector('.text-ar').innerText = "جَارِي الدَّمْجُ وَالتَّحْمِيلُ... ⏳";
             submitText.querySelector('.text-en').innerText = "Merging and downloading... ⏳";
 
             const blobsToMerge = [];
@@ -597,7 +502,7 @@
                 a.style.display = 'none';
                 a.href = url;
                 
-                a.download = `${studentName}_Speaking_Activity_Sports_Lesson.wav`; 
+                a.download = `Speaking_Activity_Sports_Lesson.wav`; 
                 
                 document.body.appendChild(a);
                 a.click();
@@ -606,16 +511,16 @@
                     document.body.removeChild(a);
                     window.URL.revokeObjectURL(url);
                     
-                    submitText.querySelector('.text-ar').innerText = "تم الحفظ بنجاح! ✅";
+                    submitText.querySelector('.text-ar').innerText = "تَمَّ الْحِفْظُ بِنَجَاحٍ! ✅";
                     submitText.querySelector('.text-en').innerText = "Saved successfully! ✅";
                 }, 100);
 
             } catch (error) {
                 console.error("Error merging audio:", error);
-                alert("An error occurred while merging files. | حدث خطأ أثناء دمج الملفات.");
+                alert("An error occurred while merging files. | حَدَثَ خَطَأٌ أَثْنَاءَ دَمْجِ الْمَلَفَّاتِ.");
                 submitBtn.disabled = false;
                 
-                submitText.querySelector('.text-ar').innerText = "حفظ وإرسال الإجابات";
+                submitText.querySelector('.text-ar').innerText = "حِفْظُ وَإِرْسَالُ الْإِجَابَاتِ";
                 submitText.querySelector('.text-en').innerText = "Save and submit answers";
             }
         });

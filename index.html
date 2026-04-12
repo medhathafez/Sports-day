@@ -24,7 +24,6 @@
             z-index: 100;
         }
 
-        /* تنسيق الرموز الرياضية المتحركة */
         .bg-icon {
             position: absolute;
             opacity: 0.15;
@@ -32,7 +31,6 @@
             animation: float 4s ease-in-out infinite;
         }
         
-        /* توزيع عشرات الرموز الرياضية بأماكن وأحجام وسرعات مختلفة */
         .bg-icon:nth-child(1) { top: 5%; right: 5%; animation-delay: 0s; font-size: 24px; }
         .bg-icon:nth-child(2) { bottom: 10%; right: 15%; animation-delay: 1s; font-size: 30px; }
         .bg-icon:nth-child(3) { top: 15%; left: 10%; animation-delay: 2s; font-size: 22px; }
@@ -194,6 +192,7 @@
     <nav>
         <img src="image.jpg" alt="Logo" class="logo">
         
+        <!-- الأيقونات كما هي -->
         <div class="bg-icon">⚽</div>
         <div class="bg-icon">🏀</div>
         <div class="bg-icon">🏈</div>
@@ -247,7 +246,7 @@
                 <span class="ar">تراكيب جديدة</span>
                 <span class="en">Structures</span>
             </button>
-            <button class="tab-btn" onclick="loadPage(this, 'reading.html')">
+            <button class="tab-btn" onclick="loadPage(this, 'reading7.html')">
                 <span class="ar">القراءة</span>
                 <span class="en">Reading</span>
             </button>
@@ -259,17 +258,11 @@
                 <span class="ar">فهم المقروء</span>
                 <span class="en">Comprehension</span>
             </button>
-            <button class="tab-btn" onclick="loadPage(this, 'speaking.html')">
-                <span class="ar">التَّحَدُّث</span>
-                <span class="en">Speaking</span>
-            </button>
-            <button class="tab-btn" onclick="loadPage(this, 'reading-quiz.html')">
-                <span class="ar">اختبار قراءة</span>
-                <span class="en">Reading Test</span>
-            </button>
-            <button class="tab-btn" onclick="loadPage(this, 'listening-quiz.html')">
-                <span class="ar">اختبار استماع</span>
-                <span class="en">Listening Test</span>
+
+            <!-- الزر الجديد -->
+            <button class="tab-btn" onclick="loadPage(this, 'enrichment.html')">
+                <span class="ar">أنشطة إثرائية</span>
+                <span class="en">Enrichment</span>
             </button>
         </div>
     </nav>
@@ -279,7 +272,6 @@
 
 <script>
     function loadPage(btn, url) {
-        // تغيير التبويب النشط
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         document.getElementById('contentFrame').src = url;

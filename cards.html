@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>أنشطة التعلم</title>
+    <style>
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box !important;
+            font-family: 'Simplified Arabic', Arial, sans-serif !important;
+            background-color: #e0f7fa !important;
+            min-height: 100vh !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            overflow-x: hidden !important;
+        }
+
+        .main-container {
+            width: 100% !important;
+            max-width: 1000px !important;
+            padding: 20px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+
+        .back-btn {
+            position: fixed !important;
+            top: 20px !important;
+            right: 20px !important;
+            background-color: #00897b !important;
+            color: white !important;
+            text-decoration: none !important;
+            padding: 10px 25px !important;
+            border-radius: 10px !important;
+            font-size: 1.8rem !important;
+            font-weight: bold !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2) !important;
+            transition: background 0.3s ease !important;
+            z-index: 1000 !important;
+            border: none !important;
+            cursor: pointer !important;
+        }
+
+        .back-btn:hover {
+            background-color: #00695c !important;
+        }
+
+        .cards-wrapper {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            flex-direction: row !important;
+            justify-content: center !important;
+            gap: 40px !important;
+            width: 100% !important;
+            margin-top: 50px !important;
+        }
+
+        .activity-card {
+            background-color: white !important;
+            border: 4px solid #00897b !important;
+            border-radius: 25px !important;
+            width: 260px !important;   /* تم التصغير */
+            height: 180px !important;  /* تم التصغير */
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-size: 3rem !important; /* تم التصغير */
+            color: #00695c !important;
+            font-weight: bold !important;
+            cursor: pointer !important;
+            transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease !important;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+            text-decoration: none !important;
+            user-select: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+
+        .activity-card:hover, .activity-card:active {
+            transform: translateY(-10px) !important;
+            background-color: #00897b !important;
+            color: white !important;
+        }
+
+        @media (max-width: 768px) {
+            .activity-card {
+                width: 90% !important;
+                height: 160px !important;
+                font-size: 2.5rem !important;
+            }
+            .back-btn {
+                font-size: 1.5rem !important;
+                padding: 8px 20px !important;
+                top: 15px !important;
+                right: 15px !important;
+            }
+            .cards-wrapper {
+                gap: 25px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">Back</a>
+
+    <div class="main-container">
+        <div class="cards-wrapper">
+
+            <!-- التحدث (أول عنصر ليظهر يمينًا في RTL) -->
+            <a href="speaking.html" class="activity-card translatable" data-ar="🗣️ التحدُّث" data-en="🗣️ Speaking">
+                🗣️ التحدُّث
+            </a>
+
+            <a href="reading.html" class="activity-card translatable" data-ar="📖 القراءة" data-en="📖 Reading">
+                📖 القراءة
+            </a>
+            
+            <a href="listening.html" class="activity-card translatable" data-ar="🎧 الاستماع" data-en="🎧 Listening">
+                🎧 الاستماع
+            </a>
+
+        </div>
+    </div>
+
+    <script>
+        var translatableElements = document.querySelectorAll('.translatable');
+        
+        for(var j = 0; j < translatableElements.length; j++) {
+            var el = translatableElements[j];
+            
+            el.onmouseenter = function() { this.innerHTML = this.getAttribute('data-en'); };
+            el.onmouseleave = function() { this.innerHTML = this.getAttribute('data-ar'); };
+            
+            el.ontouchstart = function() { this.innerHTML = this.getAttribute('data-en'); };
+            el.ontouchend = function() { 
+                var element = this;
+                setTimeout(function() {
+                    element.innerHTML = element.getAttribute('data-ar');
+                }, 300);
+            };
+        }
+    </script>
+</body>
+</html>

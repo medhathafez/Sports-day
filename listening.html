@@ -1,94 +1,353 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>شريط قريباً المتحرك</title>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="google" content="notranslate">
+    <title>نشاط الاستماع</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: #2b2b4a; /* لون خلفية داكن لإبراز الشريط الأصفر */
-            height: 100vh;
-            display: flex;
-            align-items: center; /* توسيط الشريط في منتصف الشاشة عمودياً */
-            overflow: hidden; /* إخفاء أي أشرطة تمرير */
+        /* منع النسخ وتحديد النص */
+        body, html {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Simplified Arabic', sans-serif, Arial;
+            background-color: #e0f7fa; color: #004d40;
+            height: 100%; overflow-x: hidden;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
         }
-
-        /* تنسيق الشريط الأصفر */
-        .yellow-bar {
-            width: 100%;
-            height: 120px;
-            background-color: #ffd700; /* أصفر فاقع */
-            position: relative;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-            display: flex;
-            align-items: center;
-            overflow: hidden; /* لمنع النص من الظهور خارج الشريط */
+        #floating-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
         }
-
-        /* الحاوية المتحركة للنص */
-        .moving-text-container {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            white-space: nowrap;
-            /* سرعة مرور الكلمة من اليسار لليمين (8 ثوانٍ) */
-            animation: scrollLeftToRight 8s linear infinite;
+        .floating-icon {
+            position: absolute; font-size: 2.5rem; opacity: 0.25;
+            animation: float 6s ease-in-out infinite;
         }
-
-        /* تنسيق الكلمات */
-        .text-ar, .text-en {
-            position: absolute;
-            left: 0;
-            top: 50%;
-            transform: translateY(-50%);
-            font-family: 'Amiri', serif;
-            font-size: 64px;
-            font-weight: 700; /* بونط عريض */
-            color: #000000;
+        @keyframes float { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(15deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        .page {
+            display: flex; width: 100%; max-width: 900px; margin: 0 auto;
+            padding: 20px; text-align: center; box-sizing: border-box;
+            min-height: 100vh; flex-direction: column; justify-content: center;
+            position: relative; z-index: 1;
         }
-
-        /* أنيميشن الوميض والتبديل للكلمة العربية */
-        .text-ar {
-            animation: blinkSwapAr 4s infinite;
+        .activity-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            background-color: #00695c; color: white; padding: 15px 30px 40px 30px;
+            border-radius: 15px; font-size: 2.2rem; margin-bottom: 20px; margin-top: 10px;
+            position: relative; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
-
-        /* أنيميشن الوميض والتبديل للكلمة الإنجليزية */
-        .text-en {
-            animation: blinkSwapEn 4s infinite;
+        .btn-back {
+            position: absolute; bottom: -30px; right: 15px;
+            background-color: #00897b; color: white; border: none; padding: 4px 15px; 
+            border-radius: 8px; cursor: pointer; font-size: 1.2rem; 
+            font-family: Arial, sans-serif; font-weight: bold;
+            transition: background 0.3s;
         }
-
-        /* 1. حركة المرور من اليسار إلى اليمين */
-        @keyframes scrollLeftToRight {
-            0% { left: -250px; } /* تبدأ من خارج الشاشة يساراً */
-            100% { left: 100vw; } /* تنتهي خارج الشاشة يميناً */
+        .btn-back:hover { background-color: #004d40; }
+        
+        .activity-content {
+            background-color: rgba(255, 255, 255, 0.95); border: 2px solid #b2dfdb;
+            border-radius: 15px; padding: 10px 15px; text-align: center;
+            font-size: 1.4rem; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
         }
-
-        /* 2. الوميض للكلمة العربية (تظهر ثم تختفي) */
-        @keyframes blinkSwapAr {
-            0%, 40% { opacity: 1; }  /* ظاهرة */
-            45%, 100% { opacity: 0; } /* وميض (اختفاء) */
+        .audio-icon { 
+            font-size: 1.8rem; cursor: pointer; transition: transform 0.2s; 
+            user-select: none; font-family: Arial, sans-serif; font-weight: bold;
+            color: #00695c; display: inline-block; padding: 5px 15px;
+            border: 2px solid #00695c; border-radius: 10px; background: #e0f2f1;
+            min-width: 60px;
         }
-
-        /* 3. الوميض للكلمة الإنجليزية (تختفي ثم تظهر) */
-        @keyframes blinkSwapEn {
-            0%, 45% { opacity: 0; }   /* مخفية أثناء ظهور العربية */
-            50%, 90% { opacity: 1; }  /* ظاهرة */
-            95%, 100% { opacity: 0; } /* وميض (اختفاء) */
+        .audio-icon:hover { transform: scale(1.05); background: #b2dfdb; }
+        
+        /* تنسيق شريط التقدم */
+        .audio-player-container {
+            display: flex; align-items: center; justify-content: center; gap: 10px; 
+            margin-top: 10px; direction: ltr; font-family: monospace; font-size: 1.1rem; color: #00695c;
+            flex-wrap: wrap;
         }
-
+        input[type=range] {
+            -webkit-appearance: none; width: 150px; background: transparent; cursor: pointer;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none; height: 16px; width: 16px; border-radius: 50%;
+            background: #00897b; cursor: pointer; margin-top: -6px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%; height: 5px; cursor: pointer; background: #b2dfdb; border-radius: 5px;
+        }
+        
+        .mcq-container {
+            text-align: right; font-size: 1.5rem; background-color: rgba(255, 255, 255, 0.95);
+            padding: 15px 20px; border-radius: 15px; border: 2px solid #b2dfdb;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .question-block { margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px dashed #80cbc4; page-break-inside: avoid; break-inside: avoid; }
+        .question-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .question-text { color: #004d40; font-weight: bold; margin-bottom: 5px; margin-top: 0; font-size: 1.7rem; }
+        .mcq-option { display: inline-block; width: 100%; margin: 2px 0; padding: 2px 5px; cursor: pointer; color: #00695c; border-radius: 8px; transition: background 0.3s; font-size: 1.5rem; }
+        .mcq-option input { margin-left: 10px; transform: scale(1.1); pointer-events: none; }
+        .btn-submit { font-family: Arial, sans-serif; font-size: 1.8rem; padding: 8px 30px; background-color: #00897b; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background 0.3s; font-weight: bold; margin: 20px auto 15px auto; display: block; }
+        .btn-submit:hover:not(:disabled) { background-color: #00695c; }
+        .btn-submit:disabled { background-color: #b2dfdb; cursor: not-allowed; }
+        .score-stamp { display: none; position: absolute; top: 90px; left: 20px; border: 5px solid #d32f2f; color: #d32f2f; font-size: 2.2rem; font-weight: bold; padding: 10px 20px; border-radius: 15px; transform: rotate(-15deg); z-index: 10; background: rgba(255, 255, 255, 0.9); box-shadow: 0 4px 10px rgba(0,0,0,0.2); text-align: center; line-height: 1.2; }
+        .teacher-msg { display: none; color: #d84315; font-size: 1.6rem; font-weight: bold; margin-top: 15px; background-color: #ffccbc; padding: 10px; border-radius: 10px; direction: ltr; text-align: center; }
+        @media (max-width: 600px) { .activity-header { flex-direction: column; gap: 5px; text-align: center; margin-top: 20px; padding-bottom: 50px; } .score-stamp { font-size: 1.5rem; padding: 5px 10px; top: 120px; left: 10px; } .btn-back { right: 50%; transform: translateX(50%); bottom: 10px; } }
     </style>
 </head>
 <body>
+    <div id="floating-bg"></div>
+    <div class="page" id="page-content">
+        
+        <div id="score-stamp-listening" class="score-stamp"></div>
 
-    <div class="yellow-bar">
-        <div class="moving-text-container">
-            <span class="text-ar">قريبًا</span>
-            <span class="text-en">Soon</span>
+        <div class="activity-header">
+            <div class="student-display-name">اسم الطالب: </div>
+            <div>الصَّفُّ السَّابِعُ</div>
+            <button class="btn-back" onclick="stopAudio(); window.location.href='cards.html'">Back</button>
+        </div>
+        
+        <h2 style="text-align: center; color: #00695c; font-size: 2.2rem; margin-top: 0; margin-bottom: 5px;">اسْتَمِعْ إِلَى النَّصِّ جَيِّدًا ثُمَّ أَجِبْ عَنِ الْأَسْئِلَةِ</h2>
+        <p style="text-align: center; color: #00695c; font-size: 1.1rem; margin-top: 0; margin-bottom: 15px; direction: ltr; font-weight: bold;">Listen carefully to the text, then answer the questions.</p>
+
+        <div class="activity-content">
+            <audio id="myAudio" src="audio.m4a" onended="resetAudioIcon()"></audio>
+            <p style="font-size: 1.3rem; color: #00695c; font-weight: bold; direction: ltr; margin-top: 5px; margin-bottom: 5px;">Click the icon to listen to the text</p>
+            
+            <div class="audio-player-container">
+                <div class="audio-icon" id="audioBtn" onclick="toggleAudio()">🔊</div>
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" value="0" min="0" step="1">
+                <span id="totalTime">0:00</span>
+                <span id="remainingTime" style="color: #d32f2f; font-size: 0.9rem; font-weight: bold;">(-0:00)</span>
+            </div>
+        </div>
+
+        <div class="mcq-container">
+            <h3 style="color: #00897b; margin-top: 0; margin-bottom: 10px;">اخْتَرِ الْإِجَابَةَ الصَّحِيحَةَ:</h3>
+            
+            <div class="question-block" onclick="selectOption(this)">
+                <p class="question-text">1. فِي أَيِّ صَفٍّ تَدْرُسُ مَرْيَمُ؟</p>
+                <label class="mcq-option"><input type="radio" name="q1_L" value="a"> أ. الصَّفِّ السَّادِسِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q1_L" value="b"> ب. الصَّفِّ الثَّامِنِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q1_L" value="c"> ج. الصَّفِّ السَّابِعِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q1_L" value="d"> د. الصَّفِّ التَّاسِعِ.</label>
+            </div>
+            <div class="question-block" onclick="selectOption(this)">
+                <p class="question-text">2. مَا رِيَاضَةُ مَرْيَمَ الْمُفَضَّلَةُ؟</p>
+                <label class="mcq-option"><input type="radio" name="q2_L" value="a"> أ. رُكُوبُ الدَّرَّاجَةِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q2_L" value="b"> ب. رُكُوبُ الْخَيْلِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q2_L" value="c"> ج. رُكُوبُ الْأَمْوَاجِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q2_L" value="d"> د. الرِّكْبِي.</label>
+            </div>
+            <div class="question-block" onclick="selectOption(this)">
+                <p class="question-text">3. كَمْ مَرَّةً تَتَدَرَّبُ مَرْيَمُ فِي الْأُسْبُوعِ؟</p>
+                <label class="mcq-option"><input type="radio" name="q3_L" value="a"> أ. مَرَّةً وَاحِدَةً.</label><br>
+                <label class="mcq-option"><input type="radio" name="q3_L" value="b"> ب. مَرَّتَيْنِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q3_L" value="c"> ج. ثَلَاثَ مَرَّاتٍ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q3_L" value="d"> د. كُلَّ يَوْمٍ.</label>
+            </div>
+            <div class="question-block" onclick="selectOption(this)">
+                <p class="question-text">4. تَتَدَرَّبُ مَرْيَمُ فِي نَادِي................</p>
+                <label class="mcq-option"><input type="radio" name="q4_L" value="a"> أ. الْوَصْلِ لِلْفُرُوسِيَّةِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q4_L" value="b"> ب. شَبَابِ الْأَهْلِي.</label><br>
+                <label class="mcq-option"><input type="radio" name="q4_L" value="c"> ج. دُبَي لِلْبُولِينْج.</label><br>
+                <label class="mcq-option"><input type="radio" name="q4_L" value="d"> د. دُبَي لِلْفُرُوسِيَّةِ.</label>
+            </div>
+            <div class="question-block" onclick="selectOption(this)">
+                <p class="question-text">5. تَرْجُو مَرْيَمُ أَنْ........................</p>
+                <label class="mcq-option"><input type="radio" name="q5_L" value="a"> أ. تُصْبِحَ مُدَرِّبَةَ خَيْلٍ فِي الْمُسْتَقْبَلِ.</label><br>
+                <label class="mcq-option"><input type="radio" name="q5_L" value="b"> ب. تُسَافِرَ إِلَى إِسْبَانِيَا.</label><br>
+                <label class="mcq-option"><input type="radio" name="q5_L" value="c"> ج. تُشَارِكَ فِي بُطُولَةِ كَأْسِ دُبَي.</label><br>
+                <label class="mcq-option"><input type="radio" name="q5_L" value="d"> د. الصَّفِّ التَّاسِعِ.</label>
+            </div>
+            
+            <button id="submitBtnListening" class="btn-submit" onclick="submitListening()" disabled>Submit</button>
+            <div id="teacher-msg-listening" class="teacher-msg">Send the downloaded file to your teacher</div>
         </div>
     </div>
 
+    <script>
+        // منع النقر بزر الماوس الأيمن والنسخ
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('copy', event => {
+            event.preventDefault();
+            if (event.clipboardData) { event.clipboardData.setData('text/plain', ''); }
+        });
+        document.addEventListener('cut', event => event.preventDefault());
+        document.addEventListener('keydown', event => {
+            // محاولة منع اختصارات الطباعة والنسخ وتصوير الشاشة
+            if (event.key === 'PrintScreen' || (event.ctrlKey && (event.key === 'p' || event.key === 'c' || event.key === 's'))) {
+                event.preventDefault();
+            }
+        });
+
+        var bg = document.getElementById('floating-bg');
+        var professions = ['👨‍🏫', '👩‍⚕️', '👮‍♂️', '👷‍♀️', '👨‍💻', '👩‍🍳', '👨‍🌾', '👩‍🔬', '👨‍🎨', '👩‍🚀', '💼', '🛠️'];
+        for(var i = 0; i < 20; i++) {
+            var span = document.createElement('span');
+            span.innerText = professions[Math.floor(Math.random() * professions.length)];
+            span.className = 'floating-icon';
+            span.style.left = Math.random() * 100 + 'vw';
+            span.style.top = Math.random() * 100 + 'vh';
+            span.style.animationDelay = (Math.random() * 5) + 's';
+            bg.appendChild(span);
+        }
+
+        window.onload = function() {
+            var name = sessionStorage.getItem("studentName") || "طالب مجهول";
+            var displayNames = document.querySelectorAll('.student-display-name');
+            for(var k=0; k < displayNames.length; k++) {
+                displayNames[k].innerHTML = "<span>اسم الطالب:</span> <span style='color:#a7ffeb'>" + name + "</span>";
+            }
+        };
+
+        function selectOption(block) {
+            if(block.classList.contains('answered')) return;
+            block.addEventListener('click', function(e) {
+                if(e.target.tagName === 'LABEL' || e.target.classList.contains('mcq-option')) {
+                    var input = e.target.querySelector('input');
+                    if(input && !input.disabled) {
+                        input.checked = true;
+                        checkCompletionListening();
+                    }
+                }
+            });
+        }
+
+        // --- أكواد الصوت وشريط التقدم المضافة ---
+        const audio = document.getElementById("myAudio");
+        const progressBar = document.getElementById("progressBar");
+        const currentTimeSpan = document.getElementById("currentTime");
+        const totalTimeSpan = document.getElementById("totalTime");
+        const remainingTimeSpan = document.getElementById("remainingTime");
+
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            let min = Math.floor(seconds / 60);
+            let sec = Math.floor(seconds % 60);
+            if (sec < 10) sec = "0" + sec;
+            return min + ":" + sec;
+        }
+
+        audio.addEventListener('loadedmetadata', () => {
+            progressBar.max = audio.duration;
+            totalTimeSpan.textContent = formatTime(audio.duration);
+            remainingTimeSpan.textContent = "(-" + formatTime(audio.duration) + ")";
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            progressBar.value = audio.currentTime;
+            currentTimeSpan.textContent = formatTime(audio.currentTime);
+            let remaining = audio.duration - audio.currentTime;
+            remainingTimeSpan.textContent = "(-" + formatTime(remaining) + ")";
+        });
+
+        progressBar.addEventListener('input', () => {
+            audio.currentTime = progressBar.value;
+        });
+
+        function toggleAudio() {
+            var btn = document.getElementById("audioBtn");
+            if(audio.paused) {
+                audio.play();
+                btn.innerHTML = "⏹️ Stop";
+            } else {
+                audio.pause();
+                btn.innerHTML = "▶️ Play";
+            }
+        }
+
+        function resetAudioIcon() {
+            document.getElementById("audioBtn").innerHTML = "▶️ Play";
+        }
+
+        function stopAudio() {
+            if(audio) {
+                audio.pause();
+                audio.currentTime = 0;
+                document.getElementById("audioBtn").innerHTML = "🔊";
+            }
+        }
+        // ----------------------------------------
+
+        function checkCompletionListening() {
+            let allAnswered = true;
+            for(let i = 1; i <= 5; i++) {
+                let radios = document.getElementsByName('q' + i + '_L');
+                let answered = false;
+                for(let r of radios) { if(r.checked) answered = true; }
+                if(!answered) { allAnswered = false; break; }
+            }
+            document.getElementById('submitBtnListening').disabled = !allAnswered;
+        }
+
+        let listeningRadios = document.querySelectorAll('input[name^="q"][name$="_L"]');
+        for(let r of listeningRadios) {
+            r.addEventListener('change', checkCompletionListening);
+        }
+
+        const listeningAnswers = { q1_L:'c', q2_L:'b', q3_L:'b', q4_L:'d', q5_L:'c' };
+
+        function submitListening() {
+            let blocks = document.querySelectorAll('.question-block');
+            blocks.forEach(b => b.classList.add('answered'));
+
+            let score = 0; let total = 5;
+            for(let i = 1; i <= total; i++) {
+                let qName = 'q' + i + '_L';
+                let radios = document.getElementsByName(qName);
+                let correctVal = listeningAnswers[qName];
+                let isCorrect = false;
+
+                for(let r of radios) {
+                    let label = r.parentElement;
+                    if(r.checked) {
+                        if(r.value === correctVal) { label.style.backgroundColor = '#c8e6c9'; score++; isCorrect = true; } 
+                        else { label.style.backgroundColor = '#ffcdd2'; }
+                    }
+                    r.disabled = true; 
+                }
+                if (!isCorrect) {
+                    let correctRadio = document.querySelector(`input[name="${qName}"][value="${correctVal}"]`);
+                    if(correctRadio) correctRadio.parentElement.innerHTML += ' <span style="color:#2e7d32; font-weight:bold;">✔</span>';
+                }
+            }
+
+            document.getElementById('submitBtnListening').style.display = 'none';
+            let stamp = document.getElementById('score-stamp-listening');
+            stamp.innerHTML = `حصلت على<br><span style="direction: ltr; display: inline-block;">${score} / 5</span>`;
+            stamp.style.display = 'block';
+            
+            stopAudio(); 
+            setTimeout(() => { generatePDF('page-content'); }, 500);
+        }
+
+        function generatePDF(pageId) {
+            const studentName = sessionStorage.getItem("studentName") || "Student";
+            const element = document.getElementById(pageId);
+            const teacherMsg = document.getElementById('teacher-msg-listening');
+            
+            // إخفاء رسالة المعلم قبل إنشاء ملف الـ PDF
+            teacherMsg.style.display = 'none';
+            
+            const opt = {
+                margin:       0.3,
+                filename:     `${studentName}_work-listening.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' },
+                pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+
+            // إنشاء ملف البي دي إف ثم إظهار الرسالة مرة أخرى بعد الانتهاء
+            html2pdf().set(opt).from(element).save().then(() => {
+                teacherMsg.style.display = 'block';
+            });
+        }
+    </script>
 </body>
 </html>
