@@ -7,7 +7,7 @@
     <title>اليوم الرياضي</title>
     <link href="https://fonts.googleapis.com/css2?family=Dubai:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Dubai', sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Dubai', 'Simplified Arabic', sans-serif; }
         body, html { height: 100%; overflow: hidden; background-color: #f0f4f8; }
         
         .container { display: flex; flex-direction: column; height: 100vh; }
@@ -192,7 +192,6 @@
     <nav>
         <img src="image.jpg" alt="Logo" class="logo">
         
-        <!-- الأيقونات كما هي -->
         <div class="bg-icon">⚽</div>
         <div class="bg-icon">🏀</div>
         <div class="bg-icon">🏈</div>
@@ -225,43 +224,47 @@
         <div class="bg-icon">🚵</div>
 
         <div class="title-container">
-            <span class="ar">اليوم الرياضي</span>
+            <span class="ar">اليَوْمُ الرِّيَاضِيُّ</span>
             <span class="en">Sports Day</span>
         </div>
 
         <div class="tabs-wrapper">
             <button class="tab-btn active" onclick="loadPage(this, 'home.html')">
-                <span class="ar">الرئيسية</span>
+                <span class="ar">الرَّئِيسِيَّةُ</span>
                 <span class="en">Home</span>
             </button>
             <button class="tab-btn" onclick="loadPage(this, 'grammar.html')">
-                <span class="ar">القواعد</span>
+                <span class="ar">القَوَاعِدُ</span>
                 <span class="en">Grammar</span>
             </button>
             <button class="tab-btn" onclick="loadPage(this, 'vocabulary.html')">
-                <span class="ar">المفردات</span>
+                <span class="ar">المُفْرَدَاتُ</span>
                 <span class="en">Vocabulary</span>
             </button>
             <button class="tab-btn" onclick="loadPage(this, 'structures.html')">
-                <span class="ar">تراكيب جديدة</span>
+                <span class="ar">تَرَاكِيبُ جَدِيدَةٌ</span>
                 <span class="en">Structures</span>
             </button>
             <button class="tab-btn" onclick="loadPage(this, 'reading7.html')">
-                <span class="ar">القراءة</span>
+                <span class="ar">القِرَاءَةُ</span>
                 <span class="en">Reading</span>
             </button>
             <button class="tab-btn" onclick="loadPage(this, 'extraction.html')">
-                <span class="ar">الاستخراج</span>
+                <span class="ar">الِاسْتِخْرَاجُ</span>
                 <span class="en">Extraction</span>
             </button>
             <button class="tab-btn" onclick="loadPage(this, 'comprehension.html')">
-                <span class="ar">فهم المقروء</span>
+                <span class="ar">فَهْمُ المَقْرُوءِ</span>
                 <span class="en">Comprehension</span>
             </button>
 
-            <!-- الزر الجديد -->
+            <button class="tab-btn" onclick="loadPage(this, 'writing.html')">
+                <span class="ar">الكِتَابَةُ</span>
+                <span class="en">Writing</span>
+            </button>
+
             <button class="tab-btn" onclick="loadPage(this, 'enrichment.html')">
-                <span class="ar">أنشطة إثرائية</span>
+                <span class="ar">أَنْشِطَةٌ إِثْرَائِيَّةٌ</span>
                 <span class="en">Enrichment</span>
             </button>
         </div>

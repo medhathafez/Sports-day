@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نشاط الكتابة - الرياضة</title>
+    <style>
+        /* الإعدادات العامة والتجاوب مع الشاشات */
+        :root {
+            --primary-bg: #f4f7f6;
+            --box-bg: #ffffff;
+            --header-bg: #1e6b8c;
+            --text-ar: #222222;
+            --text-en: #4a4a4a;
+            --highlight: #fff68f;
+        }
+
+        body {
+            font-family: 'Simplified Arabic', Tahoma, Arial, sans-serif;
+            background-color: var(--primary-bg);
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .page {
+            background-color: var(--box-bg);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        /* تنسيقات الصفحة الأولى */
+        .title-box {
+            background-color: var(--header-bg);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            border: 3px dashed #114258;
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
+
+        .layout-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .main-questions {
+            flex: 3;
+            min-width: 280px;
+        }
+
+        .criteria-sidebar {
+            flex: 1;
+            min-width: 200px;
+            background-color: #fafafa;
+            border-right: 5px solid #d35400;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .criteria-title {
+            color: #d35400;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-decoration: underline;
+        }
+
+        /* تأثير التمرير (التحويل للإنجليزية) */
+        .hover-box {
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            background-color: #fdfdfd;
+            border: 1px solid #eee;
+        }
+
+        .hover-box.yellow-bg {
+            background-color: var(--highlight);
+            border-color: #e5de70;
+        }
+
+        .hover-box:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background-color: #f0f0f0;
+        }
+
+        .hover-box.yellow-bg:hover {
+            background-color: #ffef66;
+        }
+
+        .ar-text {
+            font-size: 1.6rem;
+            color: var(--text-ar);
+            display: block;
+        }
+
+        .en-text {
+            font-size: 1.2rem; /* حجم أصغر كما طلبت */
+            color: var(--text-en);
+            direction: ltr;
+            text-align: left;
+            display: none;
+        }
+
+        /* التحكم في إظهار وإخفاء اللغات عند التمرير */
+        .hover-box:hover .ar-text, .hover-box.active .ar-text {
+            display: none;
+        }
+
+        .hover-box:hover .en-text, .hover-box.active .en-text {
+            display: block;
+        }
+
+        /* تنسيقات الصفحة الثانية (قائمة التحقق) */
+        .checklist-wrapper {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .checklist-title {
+            color: #e74c3c;
+            font-size: 2.2rem;
+            text-decoration: underline;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .check-item input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.4);
+            cursor: pointer;
+        }
+
+        .ar-inline {
+            font-family: 'Simplified Arabic', Tahoma, sans-serif;
+            font-size: 1.5rem;
+            direction: rtl;
+            unicode-bidi: embed;
+            margin-left: 8px;
+            color: #111;
+        }
+
+        /* توافق الشاشات الصغيرة (الهواتف) */
+        @media (max-width: 768px) {
+            .layout-grid {
+                flex-direction: column;
+            }
+            .ar-text {
+                font-size: 1.4rem;
+            }
+            .en-text {
+                font-size: 1.1rem;
+            }
+            .criteria-sidebar {
+                border-right: none;
+                border-top: 5px solid #d35400;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="page" id="page1">
+            <div class="title-box">
+                كِتَابَةٌ
+            </div>
+            
+            <div class="layout-grid">
+                <div class="main-questions">
+                    <div class="hover-box">
+                        <span class="ar-text">اكْتُبْ مَقَالًا عَنِ الرِّيَاضَةِ، مَعَ مُرَاعَاةِ أَنْ لَا يَقِلَّ عَنْ 80 - 100 كَلِمَةٍ، مُسْتَعِينًا بِالنِّقَاطِ التَّالِيَةِ:</span>
+                        <span class="en-text">Write an essay about sports, ensuring it is not less than 80-100 words, using the following points:</span>
+                    </div>
+
+                    <div class="hover-box">
+                        <span class="ar-text">مَا أَهَمِّيَّةُ الرِّيَاضَةِ؟</span>
+                        <span class="en-text">What is the importance of sports?</span>
+                    </div>
+
+                    <div class="hover-box">
+                        <span class="ar-text">مَا رِيَاضَتُكَ الْمُفَضَّلَةُ، وَلِمَاذَا؟</span>
+                        <span class="en-text">What is your favorite sport, and why?</span>
+                    </div>
+
+                    <div class="hover-box">
+                        <span class="ar-text">كَمْ مَرَّةً تُمَارِسُ الرِّيَاضَةَ فِي الْأُسْبُوعِ؟ مَعَ مَنْ؟ وَأَيْنَ؟</span>
+                        <span class="en-text">How many times do you practice sports a week? With whom? And where?</span>
+                    </div>
+
+                    <div class="hover-box">
+                        <span class="ar-text">مَا فَرِيقُكَ الْمُفَضَّلُ؟ وَلِمَاذَا؟</span>
+                        <span class="en-text">What is your favorite team? And why?</span>
+                    </div>
+
+                    <div class="hover-box">
+                        <span class="ar-text">مَنْ لَاعِبُكَ الْمُفَضَّلُ، وَلِمَاذَا؟ / مَنْ لَاعِبَتُكِ الْمُفَضَّلَةُ، وَلِمَاذَا؟</span>
+                        <span class="en-text">Who is your favorite player, and why?</span>
+                    </div>
+
+                    <div class="hover-box yellow-bg">
+                        <span class="ar-text">مَتَى وَأَيْنَ كَانَ الْيَوْمُ الرِّيَاضِيُّ؟</span>
+                        <span class="en-text">When and where was the sports day?</span>
+                    </div>
+
+                    <div class="hover-box yellow-bg">
+                        <span class="ar-text">صِفِ الْيَوْمَ الرِّيَاضِيَّ. مَاذَا فَعَلْتَ؟</span>
+                        <span class="en-text">Describe the sports day. What did you do?</span>
+                    </div>
+
+                    <div class="hover-box yellow-bg">
+                        <span class="ar-text">فِي أَيِّ مُسَابَقَةٍ شَارَكْتَ؟ وَعَلَامَ حَصَلْتَ؟</span>
+                        <span class="en-text">In which competition did you participate? And what did you get?</span>
+                    </div>
+
+                    <div class="hover-box yellow-bg">
+                        <span class="ar-text">مَا رَأْيُكَ فِي الْيَوْمِ الرِّيَاضِيِّ؟</span>
+                        <span class="en-text">What is your opinion on the sports day?</span>
+                    </div>
+
+                    <div class="hover-box yellow-bg">
+                        <span class="ar-text">وَمَاذَا تَتَمَنَّى فِي الْيَوْمِ الرِّيَاضِيِّ الْقَادِمِ؟</span>
+                        <span class="en-text">And what do you wish for in the next sports day?</span>
+                    </div>
+                </div>
+
+                <div class="criteria-sidebar">
+                    <div class="hover-box">
+                        <span class="ar-text criteria-title">الْمَعَايِيرُ</span>
+                        <span class="en-text criteria-title">Criteria</span>
+                    </div>
+
+                    <div class="hover-box">
+                        <span class="ar-text">الْكِتَابَةُ فِي فَقَرَاتٍ</span>
+                        <span class="en-text">Writing in paragraphs</span>
+                    </div>
+                    <div class="hover-box">
+                        <span class="ar-text">جُمْلَةٌ افْتِتَاحِيَّةٌ</span>
+                        <span class="en-text">Opening sentence</span>
+                    </div>
+                    <div class="hover-box">
+                        <span class="ar-text">رَوَابِطُ</span>
+                        <span class="en-text">Connectives</span>
+                    </div>
+                    <div class="hover-box">
+                        <span class="ar-text">تَرَاكِيبُ جَيِّدَةٌ</span>
+                        <span class="en-text">Good structures</span>
+                    </div>
+                    <div class="hover-box">
+                        <span class="ar-text">سَبَبٌ أَوْ دَلِيلٌ</span>
+                        <span class="en-text">Reason or evidence</span>
+                    </div>
+                    <div class="hover-box">
+                        <span class="ar-text">أَسَالِيبُ مُخْتَلِفَةٌ</span>
+                        <span class="en-text">Different styles</span>
+                    </div>
+                    <div class="hover-box">
+                        <span class="ar-text">نَفْيٌ</span>
+                        <span class="en-text">Negation</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page2">
+            <div class="checklist-wrapper">
+                <div class="checklist-title">Checklist:</div>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can use intensifiers sentences at least 3</span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can use variety of adjectives and differentiate between masculine and the feminine .</span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can use variety of advanced connectives <span class="ar-inline">(كما أن – أيضاً - بينما – لذلك – لكن)</span></span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can linking phrases. <span class="ar-inline">(بالإضافة إلى ذلك – علاوة على ذلك – ليس هذا فقط و لكن....)</span></span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can use frequency words <span class="ar-inline">( أحيانًا – غالبًا – جداً – خاصة – كثيراً - للغاية )</span></span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can use comparative sentences. <span class="ar-inline">أسلوب مقارنة.</span></span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can use exclamatory sentence. <span class="ar-inline">أسلوب تعجب.</span></span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can use negation. <span class="ar-inline">أسلوب نفي.</span></span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can use wish sentence. <span class="ar-inline">أسلوب تمني.</span></span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can give opinion. <span class="ar-inline">في رأيي – أعتقد أن.</span></span>
+                </label>
+                
+                <label class="check-item">
+                    <input type="checkbox">
+                    <span>I can give reason. <span class="ar-inline">لأنه - لأنها.</span></span>
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // سكريبت بسيط لدعم النقر على الأجهزة المحمولة التي لا تدعم التمرير (Hover) بشكل مثالي
+        const hoverBoxes = document.querySelectorAll('.hover-box');
+        hoverBoxes.forEach(box => {
+            box.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
